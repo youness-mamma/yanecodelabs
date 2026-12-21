@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YaneCode Labs — Digitalisation des Travaux Pratiques en 3D et Réalité Virtuelle</title>
+  <meta name="description" content="YaneCode Labs conçoit des laboratoires virtuels 3D et des environnements WebXR / VR pour digitaliser les travaux pratiques des universités, écoles d'ingénieurs et lycées.">
+  <link rel="icon" href="assets/yanecode-labs-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/landing.css">
+  <style>
+    /* EduLab: entry to the application (/app) */
+    .nav-app-btn{display:grid;place-items:center;width:48px;height:48px;flex-shrink:0;border-radius:var(--radius-md,10px);border:1.5px solid currentColor;color:var(--ink-readable,#0b2a6b);transition:color .25s,background .25s}
+    .nav-app-btn:hover,.nav-app-btn:focus-visible{background:rgba(11,42,107,.06)}
+    @media (min-width:1341px) and (max-width:1400px){.nav-links{gap:24px}}
+    @media (min-width:1081px) and (max-width:1340px){.nav-app-btn{display:none}}
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main-content" data-i18n="skip">Aller au contenu principal</a>
+
+  <!-- Top Navigation (107px, #ffffff Paper) -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="YaneCode Labs">
+        <img src="assets/yanecode-labs-logo.svg" alt="YaneCode Labs" class="brand-logo-img" width="215" height="62">
+      </a>
+
+      <nav class="nav-links" aria-label="Navigation principale">
+        <a href="#vr-simulator" data-i18n="nav.vr">Expérience VR</a>
+        <a href="#pourquoi" data-i18n="nav.why">Digitalisation TP</a>
+        <a href="#services" data-i18n="nav.services">Services 3D</a>
+        <a href="#catalogue" data-i18n="nav.catalog">Disciplines</a>
+        <a href="#parcours" data-i18n="nav.journey">Parcours</a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="Sélecteur de langue">
+          <button type="button" class="lang-btn" data-lang="fr" aria-pressed="true">FR</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+        <a href="/app" class="nav-app-btn" id="navAppBtn" title="Espace EduLab" aria-label="Espace EduLab">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><path d="M10 17l5-5-5-5"/><path d="M15 12H3"/></svg>
+        </a>
+        <a href="https://drettousyjamal.com/contact" class="btn btn-demo btn-nav" id="navDemoBtn" data-i18n="cta.demo">
+          Demander une démo
+        </a>
+        <button type="button" class="mobile-toggle" id="mobileToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Ouvrir le menu" data-i18n-aria="nav.menuOpen">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <a href="#vr-simulator" data-i18n="nav.vr">Expérience VR</a>
+      <a href="#pourquoi" data-i18n="nav.why">Digitalisation TP</a>
+      <a href="#services" data-i18n="nav.services">Services 3D</a>
+      <a href="#catalogue" data-i18n="nav.catalog">Disciplines</a>
+      <a href="#parcours" data-i18n="nav.journey">Parcours</a>
+      <a href="/app">Espace EduLab</a>
+      <a href="https://drettousyjamal.com/contact" class="btn btn-demo" id="mobileDemoBtn" data-i18n="cta.demo">Demander une démo</a>
+    </div>
+    <div class="scroll-progress-track" aria-hidden="true">
+      <div class="scroll-progress-bar" id="scrollProgressBar"></div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Section 1 : Daylight Architectural Hero (ChemLabs Light Canvas + VR Student Lab Background) -->
+    <section class="hero" id="top">
+      <div class="hero-media-bg" aria-hidden="true">
+        <video class="hero-bg-video" autoplay loop muted playsinline preload="auto">
+          <source src="assets/linkedin-vf1.mp4" type="video/mp4">
+        </video>
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow hero-eyebrow">
+            <span class="eyebrow-bar" aria-hidden="true"></span>
+            <span data-i18n="hero.badge">YaneCode Labs · Ingénierie 3D &amp; WebXR</span>
+          </div>
+
+          <h1 data-i18n="hero.title">Digitalisez vos travaux pratiques en 3D et immergez vos étudiants en VR.</h1>
+
+          <p class="hero-lead" data-i18n="hero.lead">
+            Notre mission : transformer les laboratoires physiques en jumeaux numériques 3D interactifs et intégrer la réalité virtuelle (WebXR) pour permettre à chaque étudiant de passer ses TP à distance, sans risque ni contrainte matérielle.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="https://drettousyjamal.com/contact" class="btn btn-demo" id="heroDemoBtn">
+              <span data-i18n="cta.demo">Demander une démo</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14"/>
+                <path d="m12 5 7 7-7 7"/>
+              </svg>
+            </a>
+
+            <a href="#vr-simulator" class="btn btn-secondary hero-vr-btn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 7H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4l3 3 4-3h5a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                <circle cx="8" cy="12" r="2"/>
+                <circle cx="16" cy="12" r="2"/>
+              </svg>
+              <span data-i18n="hero.tryVr">Voir l'étudiant en VR</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-bar">
+            <span class="hero-quick-label" data-i18n="hero.quickLbl">Tester un TP en direct :</span>
+            <div class="hero-quick-pills" role="group" aria-label="Raccourcis vers les travaux pratiques 3D">
+              <button type="button" class="hero-quick-btn" data-load-tp="pendule" data-i18n="hero.quick1">Pendule simple</button>
+              <button type="button" class="hero-quick-btn" data-load-tp="rlc" data-i18n="hero.quick2">Résonance RLC</button>
+              <button type="button" class="hero-quick-btn" data-load-tp="snell" data-i18n="hero.quick3">Optique Snell</button>
+            </div>
+            <button type="button" class="hero-motion-btn" id="heroMotionToggle" aria-pressed="false" aria-label="Mettre la vidéo en pause" data-i18n-aria="hero.motionPause">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="6" y="4" width="4" height="16"/>
+                <rect x="14" y="4" width="4" height="16"/>
+              </svg>
+              <span data-i18n="hero.motionPause">Pause vidéo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Espace visuel ouvert laissant visible la vidéo de l'étudiant en casque VR -->
+        <div class="hero-showcase-col" aria-hidden="true"></div>
+      </div>
+
+      <div class="container hero-trust-strip" aria-label="Affiliation YaneCode et chiffres clés">
+        <a
+          href="https://yanecode.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hero-subsidiary-card"
+        >
+          <span class="hero-subsidiary-copy">
+            <span class="hero-subsidiary-kicker" data-i18n="hero.subPrefix">Une filiale de</span>
+            <img
+              src="assets/yanecode-logo.png"
+              alt="YaneCode Digital"
+              class="hero-subsidiary-logo"
+              width="142"
+              height="38"
+            >
+          </span>
+          <span class="hero-subsidiary-arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 17 17 7"/>
+              <path d="M7 7h10v10"/>
+            </svg>
+          </span>
+        </a>
+
+        <div class="hero-figures-grid" role="list">
+          <article class="hero-stat-card" role="listitem">
+            <div class="hero-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 3h6"/>
+                <path d="M10 3v5.4L5.2 17a3 3 0 0 0 2.6 4.5h8.4A3 3 0 0 0 18.8 17L14 8.4V3"/>
+                <path d="M7.5 14h9"/>
+              </svg>
+            </div>
+            <div class="hero-stat-body">
+              <div class="hero-stat-value">
+                <span class="hero-stat-num" data-count-target="88">88</span>
+                <span class="hero-stat-unit" data-i18n="hero.stat1Unit">TPs</span>
+              </div>
+              <p class="hero-stat-label" data-i18n="hero.stat1Lbl">TP digitalisés en 3D &amp; VR</p>
+            </div>
+          </article>
+
+          <article class="hero-stat-card" role="listitem">
+            <div class="hero-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 21h18"/>
+                <path d="M5 21V9l7-5 7 5v12"/>
+                <path d="M9 21v-5h6v5"/>
+                <path d="M10 11h4"/>
+              </svg>
+            </div>
+            <div class="hero-stat-body">
+              <div class="hero-stat-value">
+                <span class="hero-stat-num" data-count-target="15">15</span>
+              </div>
+              <p class="hero-stat-label" data-i18n="hero.stat2Lbl">Collèges et Lycées</p>
+            </div>
+          </article>
+
+          <article class="hero-stat-card" role="listitem">
+            <div class="hero-stat-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 10v6M2 10l10-5 10 5-10 5z"/>
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+              </svg>
+            </div>
+            <div class="hero-stat-body">
+              <div class="hero-stat-value">
+                <span class="hero-stat-num" data-count-target="4">4</span>
+              </div>
+              <p class="hero-stat-label" data-i18n="hero.stat3Lbl">Écoles supérieures</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2 : Simulateur Interactif 3D & VR (#e0f8f4 Surface-1) -->
+    <section class="section-mint" id="vr-simulator">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span data-i18n="sim.kicker">Démonstration interactive intégrée</span>
+            </div>
+            <h2 data-i18n="sim.title">Testez comment l'étudiant passe son TP en 3D et en vue Casque VR</h2>
+          </div>
+          <p class="section-desc" data-i18n="sim.desc">
+            Manipulez une vraie paillasse virtuelle sur navigateur, activez le mode Casque VR pour observer la perspective immersive de l'étudiant et validez vos mesures en temps réel.
+          </p>
+        </div>
+
+        <div class="lab-studio-shell" data-reveal="up" data-reveal-delay="80">
+          <div class="lab-studio-bar">
+            <div class="tp-preset-tabs" role="tablist" aria-label="Sélection du TP de démonstration">
+              <button type="button" class="tp-preset-btn" role="tab" aria-selected="true" data-tp="pendule" data-i18n="sim.tpPendule">Mécanique · Pendule simple</button>
+              <button type="button" class="tp-preset-btn" role="tab" aria-selected="false" data-tp="rlc" data-i18n="sim.tpRlc">Électricité · Résonance RLC</button>
+              <button type="button" class="tp-preset-btn" role="tab" aria-selected="false" data-tp="snell" data-i18n="sim.tpSnell">Optique · Snell-Descartes</button>
+            </div>
+
+            <div class="vr-mode-controls">
+              <button type="button" class="vr-toggle-btn" id="btnVrMode" aria-pressed="false">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 7H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4l3 3 4-3h5a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                  <circle cx="8" cy="12" r="2"/>
+                  <circle cx="16" cy="12" r="2"/>
+                </svg>
+                <span data-i18n="sim.vrToggleOff">Activer la vue Casque VR</span>
+              </button>
+              <span class="webxr-badge" id="webxrStatus" data-i18n="sim.webxrChecking">WebXR : Vérification…</span>
+            </div>
+          </div>
+
+          <div class="lab-studio-body">
+            <div class="lab-viewport-wrap" id="viewportWrap">
+              <canvas id="vrLabCanvas" aria-label="Simulation 3D interactive de laboratoire"></canvas>
+
+              <div class="vr-visor-hud" aria-hidden="true">
+                <div class="vr-visor-vignette"></div>
+                <div class="vr-visor-reticle"></div>
+                <div class="vr-visor-banner" id="vrVisorLabel" data-i18n="sim.visorBanner">MODE CASQUE VR · POINT DE VUE ÉTUDIANT</div>
+              </div>
+
+              <div class="vr-fallback" id="vrFallback">
+                <h3 data-i18n="sim.fallbackTitle">Simulation scientifique 2D active</h3>
+                <p data-i18n="sim.fallbackDesc">Le rendu WebGL complet n'est pas disponible sur cet appareil ; les calculs physiques et mesures restent opérationnels dans le panneau de droite.</p>
+              </div>
+
+              <div class="viewport-toolbar">
+                <div class="vp-control-group" role="group" aria-label="Contrôles caméra 3D">
+                  <button type="button" class="vp-icon-btn" id="btnCamLeft" aria-label="Pivoter à gauche" data-i18n-aria="sim.rotLeft">↺</button>
+                  <button type="button" class="vp-icon-btn" id="btnCamRight" aria-label="Pivoter à droite" data-i18n-aria="sim.rotRight">↻</button>
+                  <button type="button" class="vp-icon-btn" id="btnCamZoomIn" aria-label="Zoomer" data-i18n-aria="sim.zoomIn">+</button>
+                  <button type="button" class="vp-icon-btn" id="btnCamZoomOut" aria-label="Dézoomer" data-i18n-aria="sim.zoomOut">−</button>
+                  <button type="button" class="vp-icon-btn" id="btnCamReset" data-i18n="sim.resetCam">Réinitialiser</button>
+                  <button type="button" class="vp-icon-btn" id="btnSimPause" aria-pressed="false" data-i18n="sim.pause">Pause</button>
+                </div>
+                <span class="vp-hint" data-i18n="sim.hint">Glisser : orbite · Molette : zoom · Manettes VR actives</span>
+              </div>
+            </div>
+
+            <aside class="lab-dock" aria-label="Instruments et réglages du TP">
+              <div>
+                <div class="dock-block-head">
+                  <span class="dock-label" data-i18n="sim.instrTitle">Instruments en direct</span>
+                  <span class="dock-live-pill" id="simStateBadge" data-i18n="sim.live">EN DIRECT</span>
+                </div>
+                <div class="instr-grid">
+                  <div class="instr-cell hl">
+                    <div class="lbl" id="instrPrimaryLbl">Période mesurée T</div>
+                    <div class="val" id="instrPrimaryVal">1,419 s</div>
+                  </div>
+                  <div class="instr-cell">
+                    <div class="lbl" id="instrSecondaryLbl">Grandeur réglée</div>
+                    <div class="val" id="instrSecondaryVal">0,50 m</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="dock-control-box">
+                <div class="slider-row">
+                  <label for="simParamSlider" id="simParamLabel">Longueur du fil L</label>
+                  <output id="simParamOut" for="simParamSlider">0,50 m</output>
+                </div>
+                <input type="range" id="simParamSlider" class="lab-range" min="0.25" max="1.15" step="0.05" value="0.50">
+
+                <div class="dock-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="btnRecordMeasure" data-i18n="sim.recordBtn">Relever mesure</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="btnLaunchWebXR" data-i18n="sim.webxrLaunch">Lancer WebXR</button>
+                </div>
+
+                <div class="measure-log-box" aria-live="polite">
+                  <div class="measure-log-head">
+                    <span class="measure-log-title" data-i18n="sim.logTitle">Dernières mesures relevées</span>
+                    <button type="button" class="measure-log-clear" id="btnClearLog" hidden data-i18n="sim.logClear">Effacer</button>
+                  </div>
+                  <div class="measure-log-strip" id="measureLogStrip">
+                    <span class="measure-log-empty" data-i18n="sim.logEmpty">Cliquez sur « Relever mesure » pour enregistrer un point.</span>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="dock-block-head">
+                  <span class="dock-label" data-i18n="sim.stepsTitle">Parcours de l'étudiant en VR</span>
+                  <span class="dock-label" id="measureCounter">0 / 3 mesures</span>
+                </div>
+                <div class="vr-steps" id="vrStepsList">
+                  <div class="vr-step" data-step="vr"><span class="vr-step-dot">1</span><span data-i18n="sim.step1">Activer la vue Casque VR</span></div>
+                  <div class="vr-step" data-step="adjust"><span class="vr-step-dot">2</span><span data-i18n="sim.step2">Ajuster un paramètre sur la paillasse</span></div>
+                  <div class="vr-step" data-step="measure"><span class="vr-step-dot">3</span><span data-i18n="sim.step3">Enregistrer une mesure expérimentale</span></div>
+                  <div class="vr-step" data-step="switch"><span class="vr-step-dot">4</span><span data-i18n="sim.step4">Explorer plusieurs disciplines de TP</span></div>
+                </div>
+              </div>
+
+              <div class="dock-demo-note">
+                <span data-i18n="sim.dockNote">Envie de déployer ces TP dans votre école ?</span>
+                <a href="https://drettousyjamal.com/contact" class="btn btn-demo btn-sm" id="simDemoBtn" data-i18n="cta.demoShort">Démo</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3 : Le but du projet + Galerie visuelle & indicateurs animés (#ffffff Paper) -->
+    <section class="section-paper" id="pourquoi">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span data-i18n="why.kicker">Objectif du projet</span>
+            </div>
+            <h2 data-i18n="why.title">Pourquoi digitaliser les travaux pratiques avec la 3D et la VR ?</h2>
+          </div>
+          <p class="section-desc" data-i18n="why.desc">
+            Les travaux pratiques sont indispensables pour ancrer la théorie, mais les laboratoires traditionnels se heurtent à des limites matérielles, budgétaires et horaires.
+          </p>
+        </div>
+
+        <!-- Indicateurs animés d'impact pédagogique -->
+        <div class="impact-metrics-row" data-reveal="up" data-reveal-delay="60">
+          <div class="impact-metric-card">
+            <span class="impact-num" data-count-target="3" data-count-suffix="x">3x</span>
+            <span class="impact-lbl" data-i18n="why.m1">Plus de séances pratiques réalisées par étudiant</span>
+          </div>
+          <div class="impact-metric-card">
+            <span class="impact-num" data-count-target="100" data-count-suffix=" %">100 %</span>
+            <span class="impact-lbl" data-i18n="why.m2">Accessible sur navigateur Web &amp; casque VR autonome</span>
+          </div>
+          <div class="impact-metric-card">
+            <span class="impact-num" data-count-target="0" data-count-suffix=" risque">0 risque</span>
+            <span class="impact-lbl" data-i18n="why.m3">Zéro casse matérielle, chimique ou haute tension</span>
+          </div>
+          <div class="impact-metric-card">
+            <span class="impact-num" data-count-target="24" data-count-suffix="/7">24/7</span>
+            <span class="impact-lbl" data-i18n="why.m4">Révision et entraînement autonome avant examen</span>
+          </div>
+        </div>
+
+        <!-- Galerie visuelle animée : Du laboratoire réel au jumeau numérique 3D / VR -->
+        <div class="lab-visual-gallery" data-reveal="up" data-reveal-delay="120">
+          <figure class="lab-gallery-card">
+            <div class="lab-gallery-media">
+              <img src="assets/scene-3d-twin.png" alt="Jumeau numérique 3D oscilloscope, bobine RLC et pendule YaneCode Labs" loading="lazy" width="1200" height="720">
+            </div>
+            <figcaption>
+              <span class="gallery-tag" data-i18n="why.g1Tag">Modélisation 3D</span>
+              <strong data-i18n="why.g1Title">Jumeaux d'instruments 1:1</strong>
+            </figcaption>
+          </figure>
+          <figure class="lab-gallery-card">
+            <div class="lab-gallery-media">
+              <img src="assets/hero-vr-bg.jpg" alt="Étudiant manipulant un TP de physique avec casque VR et manettes" loading="lazy" width="1376" height="768">
+            </div>
+            <figcaption>
+              <span class="gallery-tag" data-i18n="why.g2Tag">Immersion WebXR</span>
+              <strong data-i18n="why.g2Title">Manipulation naturelle 6DoF</strong>
+            </figcaption>
+          </figure>
+          <figure class="lab-gallery-card">
+            <div class="lab-gallery-media">
+              <img src="assets/scene-chemistry-lab.png" alt="Paillasse 3D de chimie pH-mètre numérique et burette de titration" loading="lazy" width="1200" height="720">
+            </div>
+            <figcaption>
+              <span class="gallery-tag" data-i18n="why.g3Tag">Chimie &amp; Optique</span>
+              <strong data-i18n="why.g3Title">Réactions et dosages réalistes</strong>
+            </figcaption>
+          </figure>
+        </div>
+
+        <div class="compare-toolbar" data-reveal="up" data-reveal-delay="140">
+          <span class="compare-toolbar-lbl" data-i18n="why.viewLbl">Mode d'affichage :</span>
+          <div class="compare-switch-bar" role="group" aria-label="Mode de comparaison des laboratoires">
+            <button type="button" class="compare-switch-btn is-active" data-compare-view="split" aria-pressed="true" data-i18n="why.viewSplit">Vue comparée</button>
+            <button type="button" class="compare-switch-btn" data-compare-view="problem" aria-pressed="false" data-i18n="why.viewProb">Salle classique</button>
+            <button type="button" class="compare-switch-btn" data-compare-view="solution" aria-pressed="false" data-i18n="why.viewSol">Solution 3D &amp; VR</button>
+          </div>
+        </div>
+
+        <div class="comparison-grid" id="comparisonGrid" data-view="split">
+          <div class="compare-panel compare-problem" data-reveal="up" data-reveal-delay="80">
+            <h3 data-i18n="why.probTitle">Limites des salles de TP classiques</h3>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-icon" aria-hidden="true">!</span>
+                <div>
+                  <strong data-i18n="why.p1t">Coût élevé des équipements scientifiques</strong>
+                  <span data-i18n="why.p1d">Oscilloscopes, spectrophotomètres, bancs optiques et réactifs nécessitent un budget important et une maintenance constante.</span>
+                </div>
+              </li>
+              <li>
+                <span class="compare-icon" aria-hidden="true">!</span>
+                <div>
+                  <strong data-i18n="why.p2t">Capacité et disponibilité restreintes</strong>
+                  <span data-i18n="why.p2d">Créneaux limités, groupes surchargés et impossibilité pour les étudiants de refaire la manipulation avant l'examen.</span>
+                </div>
+              </li>
+              <li>
+                <span class="compare-icon" aria-hidden="true">!</span>
+                <div>
+                  <strong data-i18n="why.p3t">Risques de sécurité et de casse</strong>
+                  <span data-i18n="why.p3d">Manipulations chimiques sensibles, lasers optiques ou tensions électriques présentant des risques sans encadrement rapproché.</span>
+                </div>
+              </li>
+              <li>
+                <span class="compare-icon" aria-hidden="true">!</span>
+                <div>
+                  <strong data-i18n="why.p4t">Absence d'accès à distance</strong>
+                  <span data-i18n="why.p4d">Impossible de pratiquer depuis le domicile ou entre campus multi-sites sans infrastructure dédiée.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div class="compare-panel compare-solution" data-reveal="up" data-reveal-delay="160">
+            <h3 data-i18n="why.solTitle">La réponse YaneCode : TP 3D + Intégration VR</h3>
+            <ul class="compare-list">
+              <li>
+                <span class="compare-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong data-i18n="why.s1t">Jumeaux numériques 3D haute fidélité</strong>
+                  <span data-i18n="why.s1d">Chaque instrument est modélisé en 3D (Blender / Three.js) avec écrans LCD dynamiques, molettes et câblages réalistes.</span>
+                </div>
+              </li>
+              <li>
+                <span class="compare-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong data-i18n="why.s2t">Passage de TP immersif en casque VR</strong>
+                  <span data-i18n="why.s2d">Grâce au standard WebXR, l'étudiant se tient face à sa paillasse virtuelle à taille réelle (0,93 m) avec ses manettes.</span>
+                </div>
+              </li>
+              <li>
+                <span class="compare-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong data-i18n="why.s3t">Entraînement illimité et sans danger</strong>
+                  <span data-i18n="why.s3d">Les apprenants répètent les protocoles, testent des hypothèses extrêmes et corrigent leurs erreurs sans risque matériel.</span>
+                </div>
+              </li>
+              <li>
+                <span class="compare-icon" aria-hidden="true">✓</span>
+                <div>
+                  <strong data-i18n="why.s4t">Suivi pédagogique &amp; évaluation automatique</strong>
+                  <span data-i18n="why.s4d">Consignes auto-validées, assistant méthodologique guidé, régressions linéaires automatiques et comptes rendus notés sur 20.</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4 : Services 3D & VR YaneCode (#e0f8f4 Surface-1) -->
+    <section class="section-mint" id="services">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span data-i18n="srv.kicker">Nos prestations sur mesure</span>
+            </div>
+            <h2 data-i18n="srv.title">Une suite complète de services 3D et VR pour digitaliser vos TP</h2>
+          </div>
+          <p class="section-desc" data-i18n="srv.desc">
+            De la modélisation 3D de vos équipements de laboratoire jusqu'au déploiement WebXR multi-casques et l'intégration LMS.
+          </p>
+        </div>
+
+        <div class="services-bento">
+          <article class="service-tile span-7 dark-accent" data-reveal="up" data-reveal-delay="40">
+            <div class="service-visual-frame">
+              <img src="assets/scene-3d-twin.png" alt="Jumeaux 3D Blender et Three.js d'un oscilloscope et pendule scientifique" loading="lazy" width="1200" height="720">
+            </div>
+            <div>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                    <path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="srv.s1Title">Modélisation 3D Scientifique &amp; Jumeaux d'Appareils</h3>
+              </div>
+              <p style="margin-top:16px" data-i18n="srv.s1Desc">
+                Conception sur mesure de vos équipements réels sous Blender (.glb / .gltf) et Three.js : oscilloscopes, GBF, burettes de titration, bancs d'optique et capteurs avec matériaux PBR et parties articulées.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">Blender PBR</span>
+              <span class="tech-tag">GLTF / GLB</span>
+              <span class="tech-tag">Three.js WebGL</span>
+              <span class="tech-tag" data-i18n="srv.tagScale">Échelle réelle 1:1</span>
+            </div>
+          </article>
+
+          <article class="service-tile span-5" data-reveal="up" data-reveal-delay="100">
+            <div class="service-visual-frame">
+              <img src="assets/student-vr-tp.jpg" alt="Étudiant utilisant un casque VR et manettes WebXR sur un TP de physique" loading="lazy" width="1280" height="960">
+            </div>
+            <div>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 7H3a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h4l3 3 4-3h5a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/>
+                    <circle cx="8" cy="12" r="2.2"/>
+                    <circle cx="16" cy="12" r="2.2"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="srv.s2Title">Intégration VR &amp; WebXR Sans Installation</h3>
+              </div>
+              <p style="margin-top:16px" data-i18n="srv.s2Desc">
+                Accès direct depuis le navigateur du casque VR (Meta Quest, Pico, Vision Pro) ou sur ordinateur standard, avec suivi 6DoF et manipulation naturelle par raycast.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag">WebXR Device API</span>
+              <span class="tech-tag">Meta Quest</span>
+              <span class="tech-tag">6DoF Controllers</span>
+            </div>
+          </article>
+
+          <article class="service-tile span-5" data-reveal="up" data-reveal-delay="140">
+            <div>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 3v18h18"/>
+                    <path d="M7 15l4-4 3 3 5-6"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="srv.s3Title">Moteur Physique &amp; Mesures Réalistes</h3>
+              </div>
+              <p style="margin-top:16px" data-i18n="srv.s3Desc">
+                Simulation mathématique exacte (intégration RK2, incertitudes instrumentales réalistes, tirage aléatoire par séance) et exploitation graphique automatique par régression.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag" data-i18n="srv.tagNoise">Bruit &amp; tolérance</span>
+              <span class="tech-tag" data-i18n="srv.tagPlot">Courbes &amp; régression</span>
+            </div>
+          </article>
+
+          <article class="service-tile span-7" data-reveal="up" data-reveal-delay="180">
+            <div>
+              <div class="service-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 2a7 7 0 0 1 7 7c0 2.5-1.3 4.7-3.3 5.9L15 18H9l-.7-3.1A7 7 0 0 1 12 2z"/>
+                    <path d="M9 21h6"/>
+                  </svg>
+                </div>
+                <h3 data-i18n="srv.s4Title">Plateforme Établissement &amp; Studio Enseignant</h3>
+              </div>
+              <p style="margin-top:16px" data-i18n="srv.s4Desc">
+                Espace complet pour universités, écoles d'ingénieurs et lycées : consignes auto-cochées, accompagnement pédagogique pas-à-pas, notation automatique sur 20, comptes rendus imprimables et studio de création de nouveaux TP.
+              </p>
+            </div>
+            <div class="tech-tags">
+              <span class="tech-tag" data-i18n="srv.tagAI">Guidage Pas-à-Pas</span>
+              <span class="tech-tag" data-i18n="srv.tagGrade">Notation auto /20</span>
+              <span class="tech-tag" data-i18n="srv.tagAdmin">Dashboard Enseignant</span>
+              <span class="tech-tag">FastAPI / React / Web</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 5 : Catalogue de Disciplines Digitalisées avec Aperçus Visuels (#ffffff Paper) -->
+    <section class="section-paper" id="catalogue">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span data-i18n="cat.kicker">Bibliothèque de Travaux Pratiques</span>
+            </div>
+            <h2 data-i18n="cat.title">Des modules 3D &amp; VR adaptés à chaque filière scientifique</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Filtrer les TP par discipline">
+            <button type="button" class="filter-tab" role="tab" aria-selected="true" data-filter="all" data-i18n="cat.all">Tous</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="meca" data-i18n="cat.meca">Mécanique</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="thermo" data-i18n="cat.thermo">Thermodynamique</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="optique" data-i18n="cat.optique">Optique</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="chimie" data-i18n="cat.chimie">Chimie</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="elec" data-i18n="cat.elec">Électricité</button>
+            <button type="button" class="filter-tab" role="tab" aria-selected="false" data-filter="electromag" data-i18n="cat.electromag">Électromagnétisme</button>
+          </div>
+        </div>
+
+        <div class="tp-catalog-grid" id="tpCatalogGrid">
+          <article class="tp-item" data-cat="meca" data-reveal="up" data-reveal-delay="30">
+            <div class="tp-item-thumb">
+              <img src="assets/scene-3d-twin.png" alt="TP 3D Pendule simple et statif gradué" loading="lazy" width="1200" height="720">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.meca">Mécanique</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp1Title">Pendule simple &amp; détermination de g</h3>
+            <p data-i18n="cat.tp1Desc">Statif 3D, rapporteur, barrière lumineuse et chronomètre électronique 10 périodes en environnement VR.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">T = 2π√(L / g)</span>
+              <button type="button" class="tp-load-btn" data-load-tp="pendule" data-i18n="cat.preview">Charger en VR</button>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="elec" data-reveal="up" data-reveal-delay="80">
+            <div class="tp-item-thumb">
+              <img src="assets/hero-vr-bg.jpg" alt="TP VR Circuit RLC série et oscilloscope" loading="lazy" width="1376" height="768">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.elec">Électricité</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp2Title">Résonance d'un circuit RLC série</h3>
+            <p data-i18n="cat.tp2Desc">GBF réglable, plaque d'essai, bobine et oscilloscope numérique 2 voies avec mesure du facteur de qualité Q.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">f₀ = 1 / (2π√LC)</span>
+              <button type="button" class="tp-load-btn" data-load-tp="rlc" data-i18n="cat.preview">Charger en VR</button>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="optique" data-reveal="up" data-reveal-delay="130">
+            <div class="tp-item-thumb">
+              <img src="assets/scene-optics-bench.png" alt="Banc optique 3D lois de Snell-Descartes et prisme" loading="lazy" width="1200" height="720">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.optique">Optique</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp3Title">Lois de Snell-Descartes &amp; réflexion totale</h3>
+            <p data-i18n="cat.tp3Desc">Disque optique gradué, laser 650 nm orientable et demi-cylindre en plexiglas avec mode pénombre.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">n₁·sin(i) = n₂·sin(r)</span>
+              <button type="button" class="tp-load-btn" data-load-tp="snell" data-i18n="cat.preview">Charger en VR</button>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="meca" data-reveal="up" data-reveal-delay="60">
+            <div class="tp-item-thumb">
+              <img src="assets/student-vr-tp.jpg" alt="Étudiant en VR manipulant un oscillateur mécanique" loading="lazy" width="1280" height="960">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.meca">Mécanique</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp4Title">Oscillateur masse-ressort amorti</h3>
+            <p data-i18n="cat.tp4Desc">Jeu de masselottes interchangeables, amortissement fluide visqueux et mesure de raideur k par régression.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">T = 2π√(m / k)</span>
+              <a href="https://drettousyjamal.com/contact" class="tp-load-btn" data-i18n="cat.request">Demander ce TP</a>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="chimie" data-reveal="up" data-reveal-delay="110">
+            <div class="tp-item-thumb">
+              <img src="assets/scene-chemistry-lab.png" alt="TP 3D dosage pH-métrique avec burette et erlenmeyer" loading="lazy" width="1200" height="720">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.chimie">Chimie</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp5Title">Dosage pH-métrique &amp; Spectrophotométrie</h3>
+            <p data-i18n="cat.tp5Desc">Burette graduée goutte-à-goutte, agitateur magnétique, pH-mètre stabilisé et spectrophotomètre UV-Visible.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">A = ε · l · C</span>
+              <a href="https://drettousyjamal.com/contact" class="tp-load-btn" data-i18n="cat.request">Demander ce TP</a>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="optique" data-reveal="up" data-reveal-delay="160">
+            <div class="tp-item-thumb">
+              <img src="assets/scene-optics-bench.png" alt="Banc de focométrie et lentille convergente 3D" loading="lazy" width="1200" height="720">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.optique">Optique</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp6Title">Focométrie &amp; lentilles minces convergentes</h3>
+            <p data-i18n="cat.tp6Desc">Banc d'optique gradué, source lumineuse objet, lentille mobile et écran d'observation en temps réel.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">1/OA' − 1/OA = 1/f'</span>
+              <a href="https://drettousyjamal.com/contact" class="tp-load-btn" data-i18n="cat.request">Demander ce TP</a>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="thermo" data-reveal="up" data-reveal-delay="80">
+            <div class="tp-item-thumb">
+              <img src="assets/scene-chemistry-lab.png" alt="Calorimètre adiabatique et sonde de température 3D" loading="lazy" width="1200" height="720">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.thermo">Thermodynamique</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp7Title">Calorimétrie &amp; capacité thermique massique</h3>
+            <p data-i18n="cat.tp7Desc">Calorimètre de Berthelot, sonde Pt100 numérique, agitateur thermique et suivi de l'équilibre T(t) en temps réel.</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">Q = m · c · ΔT</span>
+              <a href="https://drettousyjamal.com/contact" class="tp-load-btn" data-i18n="cat.request">Demander ce TP</a>
+            </div>
+          </article>
+
+          <article class="tp-item" data-cat="electromag" data-reveal="up" data-reveal-delay="130">
+            <div class="tp-item-thumb">
+              <img src="assets/hero-vr-bg.jpg" alt="Bobines de Helmholtz et teslamètre 3D en VR" loading="lazy" width="1376" height="768">
+            </div>
+            <div class="tp-item-top">
+              <span class="tp-domain-badge" data-i18n="cat.electromag">Électromagnétisme</span>
+              <span class="tp-vr-ready">3D + VR</span>
+            </div>
+            <h3 data-i18n="cat.tp8Title">Bobines de Helmholtz &amp; champ magnétique</h3>
+            <p data-i18n="cat.tp8Desc">Double bobine coaxiale, alimentation stabilisée, sonde à effet Hall sur rail gradué et cartographie de B(z).</p>
+            <div class="tp-item-foot">
+              <span class="tp-formula">B = (4/5)^(3/2) · μ₀NI/R</span>
+              <a href="https://drettousyjamal.com/contact" class="tp-load-btn" data-i18n="cat.request">Demander ce TP</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 6 : Parcours de l'étudiant animé en 5 étapes (#e0f8f4 Surface-1) -->
+    <section class="section-mint" id="parcours">
+      <div class="container">
+        <div class="section-head" data-reveal="up">
+          <div>
+            <div class="eyebrow">
+              <span class="eyebrow-bar" aria-hidden="true"></span>
+              <span data-i18n="jrn.kicker">Expérience pédagogique complète</span>
+            </div>
+            <h2 data-i18n="jrn.title">Comment l'étudiant passe son TP en 5 étapes</h2>
+          </div>
+          <p class="section-desc" data-i18n="jrn.desc">
+            Un workflow structuré qui reproduit fidèlement la rigueur d'une séance de travaux pratiques en laboratoire.
+          </p>
+        </div>
+
+        <div class="journey-rail-wrap" data-reveal="up" data-reveal-delay="60">
+          <div class="journey-progress-track" aria-hidden="true">
+            <div class="journey-progress-fill" id="journeyProgressFill"></div>
+          </div>
+
+          <div class="journey-grid" id="journeyGrid">
+            <button type="button" class="journey-step is-active" data-journey-idx="0">
+              <span class="journey-num">01</span>
+              <h3 data-i18n="jrn.s1t">Sélection du TP</h3>
+              <p data-i18n="jrn.s1d">L'étudiant choisit son module et son niveau depuis son portail établissement.</p>
+            </button>
+            <button type="button" class="journey-step" data-journey-idx="1">
+              <span class="journey-num">02</span>
+              <h3 data-i18n="jrn.s2t">Immersion 3D / VR</h3>
+              <p data-i18n="jrn.s2d">Visite guidée des appareils sur PC ou passage immédiat en casque VR WebXR.</p>
+            </button>
+            <button type="button" class="journey-step" data-journey-idx="2">
+              <span class="journey-num">03</span>
+              <h3 data-i18n="jrn.s3t">Manipulation active</h3>
+              <p data-i18n="jrn.s3d">Réglage des paramètres expérimentaux avec guidage pas à pas.</p>
+            </button>
+            <button type="button" class="journey-step" data-journey-idx="3">
+              <span class="journey-num">04</span>
+              <h3 data-i18n="jrn.s4t">Mesures &amp; graphes</h3>
+              <p data-i18n="jrn.s4d">Relevé dans le tableau, tracé automatique et régression linéaire des courbes.</p>
+            </button>
+            <button type="button" class="journey-step" data-journey-idx="4">
+              <span class="journey-num">05</span>
+              <h3 data-i18n="jrn.s5t">Évaluation &amp; rapport</h3>
+              <p data-i18n="jrn.s5d">Calcul automatique de la note et génération du compte rendu prêt pour l'enseignant.</p>
+            </button>
+          </div>
+
+          <!-- Interactive Stage Detail Panel with Stepper Controls -->
+          <div class="journey-detail-card" id="journeyStageDetail" aria-live="polite">
+            <div class="journey-detail-body" id="journeyDetailBody">
+              <div class="journey-detail-meta">
+                <span class="journey-detail-badge" id="journeyStepBadge">ÉTAPE 01 / 05</span>
+                <span class="journey-detail-tag" id="journeyStepTag">Portail établissement</span>
+              </div>
+              <h3 id="journeyDetailTitle">Sélection du TP</h3>
+              <p id="journeyDetailDesc">L'étudiant s'authentifie sur le portail web, choisit sa filière scientifique et lance sa séance avec paramètres personnalisés.</p>
+            </div>
+            <div class="journey-detail-controls">
+              <button type="button" class="journey-ctrl-btn" id="journeyPrev" aria-label="Étape précédente" data-i18n-aria="jrn.prevAria">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M19 12H5"/>
+                  <path d="m12 19-7-7 7-7"/>
+                </svg>
+                <span data-i18n="jrn.prev">Précédent</span>
+              </button>
+              <button type="button" class="journey-ctrl-btn is-next" id="journeyNext" aria-label="Étape suivante" data-i18n-aria="jrn.nextAria">
+                <span data-i18n="jrn.next">Suivant</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14"/>
+                  <path d="m12 5 7 7-7 7"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 7 : Bannière de conversion (#00277a Surface-2) -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-banner" data-reveal="up">
+          <div class="cta-box">
+            <div>
+              <h2 data-i18n="end.title">Prêt à digitaliser vos travaux pratiques en 3D et réalité virtuelle ?</h2>
+              <p data-i18n="end.desc">
+                Écoles d'ingénieurs, universités, lycées et centres de formation : planifiez une démonstration personnalisée de nos services 3D et VR avec l'équipe YaneCode Labs.
+              </p>
+            </div>
+            <div class="cta-actions">
+              <a href="https://drettousyjamal.com/contact" class="btn btn-on-dark" id="footerDemoBtn">
+                <span data-i18n="cta.demo">Demander une démo</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-main-grid">
+        <!-- Colonne 1 : YaneCode Labs & YaneCode Digital (Safi) -->
+        <div class="footer-entity-card">
+          <div class="footer-entity-head">
+            <a class="brand" href="#top" aria-label="YaneCode Labs">
+              <img src="assets/yanecode-labs-logo.svg" alt="YaneCode Labs" class="brand-logo-img footer-logo" width="188" height="54">
+            </a>
+            <p class="footer-entity-desc" data-i18n="footer.tag">Solutions 3D, WebXR &amp; Laboratoires Virtuels pour l'Éducation</p>
+          </div>
+
+          <ul class="footer-meta-list" aria-label="Localisation et contact YaneCode">
+            <li class="footer-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <a href="https://www.google.com/maps/search/?api=1&query=Imm+105+Safi+Maroc" target="_blank" rel="noopener noreferrer" data-i18n="footer.locYane">Imm 105, 4e étage, Safi — Maroc</a>
+            </li>
+            <li class="footer-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <a href="mailto:services.yanecode@gmail.com">services.yanecode@gmail.com</a>
+            </li>
+            <li class="footer-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+              <a href="tel:+212694255570">+212 694 255 570</a>
+            </li>
+          </ul>
+
+          <div class="footer-social-block">
+            <span class="footer-social-lbl" data-i18n="footer.socialYane">Écosystème &amp; Réseaux YaneCode</span>
+            <div class="footer-social-row">
+              <a class="footer-social-pill" href="https://yanecode.com" target="_blank" rel="noopener noreferrer" aria-label="Site web YaneCode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span>yanecode.com</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.instagram.com/yanecode_digital" target="_blank" rel="noopener noreferrer" aria-label="Instagram YaneCode Digital">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.linkedin.com/company/yanecode-digital/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn YaneCode Digital">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.facebook.com/YaneCode" target="_blank" rel="noopener noreferrer" aria-label="Facebook YaneCode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                <span>Facebook</span>
+              </a>
+              <a class="footer-social-pill" href="https://calendly.com/yanecodedigital/30min" target="_blank" rel="noopener noreferrer" aria-label="Calendly YaneCode Digital">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+                <span>Calendly</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Colonne 2 : Dr.-Ing. ET-TOUSY Jamal (Fondateur & Direction R&D) -->
+        <div class="footer-entity-card">
+          <div class="footer-entity-head">
+            <a class="brand ettousy-brand-link" href="https://drettousyjamal.com" target="_blank" rel="noopener noreferrer" aria-label="Dr.-Ing. Jamal ET-TOUSY">
+              <img src="assets/dr-ettousy-logo.png" alt="Logo Dr. ET-TOUSY Jamal — Research, Innovation & Education" class="ettousy-logo-img" width="600" height="173" loading="lazy">
+            </a>
+            <p class="footer-entity-desc" data-i18n="footer.founderRole">Dr.-Ing. en IA &amp; Cybersécurité · Fondateur &amp; CEO de YaneCode</p>
+          </div>
+
+          <ul class="footer-meta-list" aria-label="Localisation et contact Dr. ET-TOUSY Jamal">
+            <li class="footer-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/>
+                <circle cx="12" cy="10" r="3"/>
+              </svg>
+              <a href="https://www.google.com/maps/search/?api=1&query=Safi+Casablanca+Maroc" target="_blank" rel="noopener noreferrer" data-i18n="footer.locEttousy">Casablanca &amp; Safi, Maroc</a>
+            </li>
+            <li class="footer-meta-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect width="20" height="16" x="2" y="4" rx="2"/>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>
+              </svg>
+              <a href="mailto:j.ettousy.ced@uca.ac.ma">j.ettousy.ced@uca.ac.ma</a>
+            </li>
+          </ul>
+
+          <div class="footer-social-block">
+            <span class="footer-social-lbl" data-i18n="footer.socialEttousy">Site &amp; Réseaux Dr. ET-TOUSY Jamal</span>
+            <div class="footer-social-row">
+              <a class="footer-social-pill" href="https://drettousyjamal.com" target="_blank" rel="noopener noreferrer" aria-label="Site web Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+                <span>drettousyjamal.com</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.instagram.com/jamal_taoussi/" target="_blank" rel="noopener noreferrer" aria-label="Instagram Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                <span>Instagram</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.linkedin.com/in/jamaltaoussi/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+                <span>LinkedIn</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.facebook.com/infojamal22" target="_blank" rel="noopener noreferrer" aria-label="Facebook Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+                <span>Facebook</span>
+              </a>
+              <a class="footer-social-pill" href="https://github.com/jamal-ettousy" target="_blank" rel="noopener noreferrer" aria-label="GitHub Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></svg>
+                <span>GitHub</span>
+              </a>
+              <a class="footer-social-pill" href="https://www.researchgate.net/profile/Jamal-Et-Tousy" target="_blank" rel="noopener noreferrer" aria-label="ResearchGate Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span>ResearchGate</span>
+              </a>
+              <a class="footer-social-pill" href="https://orcid.org/0009-0005-0758-6651" target="_blank" rel="noopener noreferrer" aria-label="ORCID Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 10v6"/><circle cx="8" cy="7.5" r=".6" fill="currentColor"/><path d="M12 10h2.2a2.8 2.8 0 0 1 0 5.6H12V10z"/></svg>
+                <span>ORCID</span>
+              </a>
+              <a class="footer-social-pill" href="https://x.com/jamalettousy" target="_blank" rel="noopener noreferrer" aria-label="X Twitter Dr. ET-TOUSY Jamal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l11.733 16h4.267l-11.733 -16z"/><path d="M4 20l6.768 -6.768m2.46 -2.46l6.772 -6.772"/></svg>
+                <span>X</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <span class="footer-copy" data-i18n="footer.copy">© 2026 YaneCode Labs · YaneCode Digital &amp; Dr.-Ing. ET-TOUSY Jamal · Safi, Maroc</span>
+        <div class="footer-links">
+          <a href="#vr-simulator" data-i18n="nav.vr">Expérience VR</a>
+          <a href="#services" data-i18n="nav.services">Services 3D</a>
+          <a href="#catalogue" data-i18n="nav.catalog">Disciplines</a>
+          <a href="/app" data-i18n="footer.portal">Portail Prototype</a>
+          <a href="https://drettousyjamal.com/contact" data-i18n="footer.contact">Contact &amp; Démo (drettousyjamal.com/contact)</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button type="button" class="back-to-top-btn" id="backToTopBtn" aria-label="Retour en haut de page" data-i18n-aria="nav.backTop">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M12 19V5"/>
+      <path d="m5 12 7-7 7 7"/>
+    </svg>
+  </button>
+
+  <!-- Bibliothèques 3D locales (Three.js r149) -->
+  <script src="vendor/three.min.js"></script>
+  <script src="vendor/OrbitControls.js"></script>
+  <script src="js/vr-lab-preview.js"></script>
+  <script src="js/landing.js"></script>
+</body>
+</html>

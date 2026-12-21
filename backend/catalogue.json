@@ -1,0 +1,1714 @@
+[
+  {
+    "code": "CP1-ES-01",
+    "module": "ES",
+    "titre": "Carte des équipotentielles entre deux électrodes",
+    "grandeurs": "V(x, y), E",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Électrostatique",
+    "pilote": true,
+    "model": "V(x)=U·x/d entre plaques idéales ; Eₓ=−dV/dx ; |E|=U/d.",
+    "limits": "Analogue conducteur du potentiel électrostatique ; région centrale seulement, effets de bord négligés.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "V(x)=U·x/d entre plaques idéales ; Eₓ=−dV/dx ; |E|=U/d."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Alimentez les électrodes puis déplacez la sonde sur la feuille conductrice. Mesurez V à plusieurs abscisses et comparez des points de même x."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Analogue conducteur du potentiel électrostatique ; région centrale seulement, effets de bord négligés."
+      }
+    ],
+    "objectifs": [
+      "Alimentez les électrodes puis déplacez la sonde sur la feuille conductrice",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "Une équipotentielle relie des points de…",
+        "options": [
+          "même potentiel",
+          "même masse",
+          "même température"
+        ],
+        "correct": 0,
+        "explanation": "Le potentiel électrique est constant sur cette ligne.",
+        "concept": "Potentiel",
+        "id": "pre0"
+      },
+      {
+        "text": "Le voltmètre mesure…",
+        "options": [
+          "le champ directement",
+          "une différence de potentiel",
+          "une charge"
+        ],
+        "correct": 1,
+        "explanation": "Il compare le potentiel de la sonde à celui de référence.",
+        "concept": "Instrumentation",
+        "id": "pre1"
+      },
+      {
+        "text": "Le champ est orienté vers…",
+        "options": [
+          "les potentiels croissants",
+          "la gauche dans tous les cas",
+          "les potentiels décroissants"
+        ],
+        "correct": 2,
+        "explanation": "E=−grad V.",
+        "concept": "Champ électrique",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Si V(x) est une droite, le champ central est…",
+        "options": [
+          "uniforme",
+          "nul nécessairement",
+          "circulaire"
+        ],
+        "correct": 0,
+        "explanation": "La dérivée de V par rapport à x est constante.",
+        "concept": "Régression",
+        "id": "post0"
+      },
+      {
+        "text": "Doubler d à U fixe fait…",
+        "options": [
+          "doubler |E|",
+          "diviser |E| par deux",
+          "quadrupler |E|"
+        ],
+        "correct": 1,
+        "explanation": "|E|=U/d.",
+        "concept": "Proportionnalité",
+        "id": "post1"
+      },
+      {
+        "text": "Près des bords réels, le modèle uniforme…",
+        "options": [
+          "devient exact",
+          "annule la tension",
+          "peut perdre en précision"
+        ],
+        "correct": 2,
+        "explanation": "Les lignes de champ se courbent aux extrémités.",
+        "concept": "Limites du modèle",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP1-ES-02",
+    "module": "ES",
+    "titre": "Condensateur plan : influence de d, S et εr",
+    "grandeurs": "C, ε0",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Électrostatique"
+  },
+  {
+    "code": "CP1-ES-03",
+    "module": "ES",
+    "titre": "Charge et décharge d'un circuit RC",
+    "grandeurs": "u_C(t), τ, énergie",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Électrostatique"
+  },
+  {
+    "code": "CP1-ES-04",
+    "module": "ES",
+    "titre": "Balance de Coulomb",
+    "grandeurs": "F(r), F(q)",
+    "duree": 90,
+    "niveau": "CP1",
+    "moduleName": "Électrostatique"
+  },
+  {
+    "code": "CP1-MS-01",
+    "module": "MS",
+    "titre": "Champ magnétique d'un fil et d'une spire",
+    "grandeurs": "B(r), B(z)",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Magnétostatique"
+  },
+  {
+    "code": "CP1-MS-02",
+    "module": "MS",
+    "titre": "Champ magnétique au centre d’un solénoïde",
+    "grandeurs": "B(z), zone uniforme",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Magnétostatique",
+    "pilote": true,
+    "model": "B≈μ₀(N/L)I pour une bobine longue ; μ₀=4π·10⁻⁷ H/m ; pente B/I.",
+    "limits": "Solénoïde à air, régime linéaire, bobine longue ; un facteur géométrique caché modélise une longueur finie.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "B≈μ₀(N/L)I pour une bobine longue ; μ₀=4π·10⁻⁷ H/m ; pente B/I."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Mettez l’alimentation en marche, gardez la sonde Hall au centre et relevez B pour plusieurs courants positifs et nuls."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Solénoïde à air, régime linéaire, bobine longue ; un facteur géométrique caché modélise une longueur finie."
+      }
+    ],
+    "objectifs": [
+      "Mettez l’alimentation en marche, gardez la sonde Hall au centre et relevez B pour plusieurs courants positifs et nuls",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "La sonde Hall mesure…",
+        "options": [
+          "une induction magnétique",
+          "une résistance",
+          "une vitesse"
+        ],
+        "correct": 0,
+        "explanation": "Elle fournit la composante du champ suivant son axe.",
+        "concept": "Instrumentation",
+        "id": "pre0"
+      },
+      {
+        "text": "À géométrie fixe, B est approximativement…",
+        "options": [
+          "inversement proportionnel à I",
+          "proportionnel à I",
+          "indépendant de I"
+        ],
+        "correct": 1,
+        "explanation": "B≈μ₀NI/L.",
+        "concept": "Magnétostatique",
+        "id": "pre1"
+      },
+      {
+        "text": "Le noyau du modèle est…",
+        "options": [
+          "ferromagnétique saturé",
+          "inconnu et obligatoire",
+          "de l’air"
+        ],
+        "correct": 2,
+        "explanation": "Le modèle évite l’hystérésis d’un noyau ferromagnétique.",
+        "concept": "Limites du modèle",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "La pente de B=f(I) s’exprime en…",
+        "options": [
+          "T/A",
+          "A/T",
+          "T·A"
+        ],
+        "correct": 0,
+        "explanation": "Une pente vaut variation de B divisée par variation de I.",
+        "concept": "Unités",
+        "id": "post0"
+      },
+      {
+        "text": "Doubler N à longueur fixe…",
+        "options": [
+          "divise B par deux",
+          "double B idéalement",
+          "ne change rien"
+        ],
+        "correct": 1,
+        "explanation": "B est proportionnel à N/L.",
+        "concept": "Proportionnalité",
+        "id": "post1"
+      },
+      {
+        "text": "Une ordonnée à l’origine non nulle peut révéler…",
+        "options": [
+          "une masse ajoutée",
+          "une accélération",
+          "un décalage de la sonde"
+        ],
+        "correct": 2,
+        "explanation": "Le zéro de la sonde peut nécessiter une correction.",
+        "concept": "Incertitude",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP1-MS-03",
+    "module": "MS",
+    "titre": "Force de Laplace",
+    "grandeurs": "F(I, B, L)",
+    "duree": 90,
+    "niveau": "CP1",
+    "moduleName": "Magnétostatique"
+  },
+  {
+    "code": "CP1-MS-04",
+    "module": "MS",
+    "titre": "Boussole des tangentes",
+    "grandeurs": "θ(I), B_H",
+    "duree": 90,
+    "niveau": "CP1",
+    "moduleName": "Magnétostatique"
+  },
+  {
+    "code": "CP1-MP-01",
+    "module": "MP",
+    "titre": "Lancer oblique d’une bille",
+    "grandeurs": "g, portée, flèche",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Mécanique du point",
+    "pilote": true,
+    "model": "x=v₀ cos α·t ; y=v₀ sin α·t−½gt² ; portée R=v₀² sin(2α)/g pour des hauteurs égales.",
+    "limits": "Pas de traînée de l’air ; départ et arrivée à la même hauteur ; bille assimilée à un point matériel.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "x=v₀ cos α·t ; y=v₀ sin α·t−½gt² ; portée R=v₀² sin(2α)/g pour des hauteurs égales."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Réglez la vitesse, fixez-la pour la série, lancez la bille à différents angles et mesurez la portée et le temps de vol."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Pas de traînée de l’air ; départ et arrivée à la même hauteur ; bille assimilée à un point matériel."
+      }
+    ],
+    "objectifs": [
+      "Réglez la vitesse, fixez-la pour la série, lancez la bille à différents angles et mesurez la portée et le temps de vol",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "Sans frottement, la vitesse horizontale est…",
+        "options": [
+          "constante",
+          "nulle",
+          "égale à g"
+        ],
+        "correct": 0,
+        "explanation": "Aucune force horizontale ne s’exerce.",
+        "concept": "Balistique",
+        "id": "pre0"
+      },
+      {
+        "text": "La trajectoire idéale est…",
+        "options": [
+          "circulaire",
+          "parabolique",
+          "rectiligne verticale toujours"
+        ],
+        "correct": 1,
+        "explanation": "x est linéaire en t et y quadratique.",
+        "concept": "Balistique",
+        "id": "pre1"
+      },
+      {
+        "text": "La formule de portée suppose…",
+        "options": [
+          "une masse fixe",
+          "un vide absolu nécessaire",
+          "départ et arrivée à même hauteur"
+        ],
+        "correct": 2,
+        "explanation": "Une différence de hauteur change le temps de vol.",
+        "concept": "Limites du modèle",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "La portée idéale maximale est obtenue à…",
+        "options": [
+          "45°",
+          "90°",
+          "0°"
+        ],
+        "correct": 0,
+        "explanation": "sin(2α) est maximal à α=45°.",
+        "concept": "Optimisation",
+        "id": "post0"
+      },
+      {
+        "text": "Doubler v₀ multiplie la portée par…",
+        "options": [
+          "deux",
+          "quatre",
+          "un demi"
+        ],
+        "correct": 1,
+        "explanation": "R est proportionnelle à v₀².",
+        "concept": "Proportionnalité",
+        "id": "post1"
+      },
+      {
+        "text": "Deux angles complémentaires ont idéalement…",
+        "options": [
+          "des masses égales",
+          "des temps de vol identiques",
+          "la même portée"
+        ],
+        "correct": 2,
+        "explanation": "sin(2α)=sin(180°−2α).",
+        "concept": "Balistique",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP1-MP-02",
+    "module": "MP",
+    "titre": "Mouvement d’un chariot sur plan incliné",
+    "grandeurs": "a, μs, μd",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Mécanique du point",
+    "pilote": true,
+    "model": "a=g sin α ; x=½at² ; g=2s/sin α, s pente de x=f(t²).",
+    "limits": "Chariot sans frottement, lâché au repos, pente constante. Le TP actuel ne traite pas le frottement statique.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "a=g sin α ; x=½at² ; g=2s/sin α, s pente de x=f(t²)."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Fixez un angle, réarmez le chariot, remettez le compteur à zéro et mesurez les temps pour cinq positions."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Chariot sans frottement, lâché au repos, pente constante. Le TP actuel ne traite pas le frottement statique."
+      }
+    ],
+    "objectifs": [
+      "Fixez un angle, réarmez le chariot, remettez le compteur à zéro et mesurez les temps pour cinq positions",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "Après un lâcher sans poussée, v₀ vaut…",
+        "options": [
+          "0",
+          "g",
+          "la masse"
+        ],
+        "correct": 0,
+        "explanation": "Le chariot part au repos.",
+        "concept": "Conditions initiales",
+        "id": "pre0"
+      },
+      {
+        "text": "L’accélération idéale sur le plan vaut…",
+        "options": [
+          "g cos α",
+          "g sin α",
+          "g/α"
+        ],
+        "correct": 1,
+        "explanation": "La composante tangentielle du poids est mg sin α.",
+        "concept": "Forces",
+        "id": "pre1"
+      },
+      {
+        "text": "Pour comparer les positions dans une série, on garde fixe…",
+        "options": [
+          "le temps",
+          "la position",
+          "l’angle"
+        ],
+        "correct": 2,
+        "explanation": "Changer l’angle changerait l’accélération.",
+        "concept": "Variables contrôlées",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Si la pente s de x=f(t²) vaut 0,5 m/s², a vaut…",
+        "options": [
+          "1 m/s²",
+          "0,25 m/s²",
+          "2 m/s²"
+        ],
+        "correct": 0,
+        "explanation": "a=2s.",
+        "concept": "Régression",
+        "id": "post0"
+      },
+      {
+        "text": "Les frottements réels tendraient à…",
+        "options": [
+          "augmenter a",
+          "diminuer a",
+          "annuler la masse"
+        ],
+        "correct": 1,
+        "explanation": "Une force opposée au mouvement réduit la résultante.",
+        "concept": "Limites du modèle",
+        "id": "post1"
+      },
+      {
+        "text": "L’unité de la pente x/f(t²) est…",
+        "options": [
+          "m/s",
+          "s²/m",
+          "m/s²"
+        ],
+        "correct": 2,
+        "explanation": "La pente a les unités d’une accélération.",
+        "concept": "Unités",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP1-MP-03",
+    "module": "MP",
+    "titre": "Pendule simple : période et détermination de g",
+    "grandeurs": "T(L, θ0), g",
+    "duree": 120,
+    "pilote": true,
+    "objectifs": [
+      "Mesurer la période d'un pendule simple avec une barrière lumineuse",
+      "Vérifier la loi T = 2π√(L/g) aux petites amplitudes",
+      "Déterminer g par régression linéaire de T² = f(L)",
+      "Étudier l'influence de la masse et de l'amplitude"
+    ],
+    "niveau": "CP1",
+    "moduleName": "Mécanique du point",
+    "model": "T ≈ 2π√(ℓ/g), avec ℓ = longueur du fil + rayon de la masse. T² = aL + b et g = 4π²/a.",
+    "limits": "Petites oscillations pour la régression ; masse ponctuelle approchée, faible amortissement.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "T ≈ 2π√(ℓ/g), avec ℓ = longueur du fil + rayon de la masse. T² = aL + b et g = 4π²/a."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Mesurez dix périodes pour six longueurs à faible amplitude. Gardez la même masse pour la régression, puis comparez masses et amplitudes."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Petites oscillations pour la régression ; masse ponctuelle approchée, faible amortissement."
+      }
+    ],
+    "pre": [
+      {
+        "text": "Pour réduire l’incertitude sur la période, on mesure…",
+        "options": [
+          "une oscillation",
+          "dix oscillations puis on divise par dix",
+          "l’angle seul"
+        ],
+        "correct": 1,
+        "explanation": "La mesure de plusieurs périodes réduit l’erreur relative de chronométrage.",
+        "concept": "Incertitude",
+        "id": "pre0"
+      },
+      {
+        "text": "Aux petites amplitudes, T² est proportionnel à…",
+        "options": [
+          "la masse",
+          "la longueur effective",
+          "l’amplitude"
+        ],
+        "correct": 1,
+        "explanation": "T² = 4π²ℓ/g.",
+        "concept": "Pendule",
+        "id": "pre1"
+      },
+      {
+        "text": "La longueur effective se mesure jusqu’au…",
+        "options": [
+          "centre de la masse",
+          "bord supérieur du support",
+          "bas de la règle"
+        ],
+        "correct": 0,
+        "explanation": "Le centre de la masse est le point représentatif du mobile.",
+        "concept": "Géométrie",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Si la pente de T²=f(L) double, g calculé…",
+        "options": [
+          "double",
+          "reste constant",
+          "est divisé par deux"
+        ],
+        "correct": 2,
+        "explanation": "g = 4π²/a.",
+        "concept": "Régression",
+        "id": "post0"
+      },
+      {
+        "text": "Une grande amplitude peut…",
+        "options": [
+          "allonger la période",
+          "supprimer la pesanteur",
+          "diviser la masse"
+        ],
+        "correct": 0,
+        "explanation": "L’approximation sin θ ≈ θ devient insuffisante.",
+        "concept": "Limites du modèle",
+        "id": "post1"
+      },
+      {
+        "text": "À longueur identique, changer la masse change idéalement T ?",
+        "options": [
+          "Oui, proportionnellement",
+          "Non",
+          "Seulement en kilogrammes"
+        ],
+        "correct": 1,
+        "explanation": "La masse se simplifie dans l’équation du pendule idéal.",
+        "concept": "Pendule",
+        "id": "post2"
+      }
+    ],
+    "isNew": false
+  },
+  {
+    "code": "CP1-MP-04",
+    "module": "MP",
+    "titre": "Oscillateur masse-ressort amorti",
+    "grandeurs": "k, pseudo-période, décrément",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Mécanique du point"
+  },
+  {
+    "code": "CP1-CS-01",
+    "module": "CS",
+    "titre": "Dosage pH-métrique d'un acide faible par une base forte",
+    "grandeurs": "pH(V), Véq, pKa",
+    "duree": 120,
+    "pilote": true,
+    "objectifs": [
+      "Suivre l'évolution du pH lors du dosage de l'acide éthanoïque par la soude",
+      "Repérer l'équivalence par la méthode de la dérivée",
+      "Déterminer la concentration de l'acide et le pKa du couple"
+    ],
+    "niveau": "CP1",
+    "moduleName": "Chimie en solution",
+    "model": "À l’équivalence : CaVa = CbVéq. À la demi-équivalence d’un acide faible, pH ≈ pKa.",
+    "limits": "Acide monoprotique, solutions idéales à 25 °C ; volumes additifs et électrode déjà étalonnée.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "À l’équivalence : CaVa = CbVéq. À la demi-équivalence d’un acide faible, pH ≈ pKa."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Mettez l’agitateur en marche. Enregistrez le pH initial puis les couples volume–pH ; resserrez les ajouts autour du saut."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Acide monoprotique, solutions idéales à 25 °C ; volumes additifs et électrode déjà étalonnée."
+      }
+    ],
+    "pre": [
+      {
+        "text": "À l’équivalence, on a…",
+        "options": [
+          "pH=0",
+          "CaVa=CbVéq",
+          "Ca=Cb dans tous les cas"
+        ],
+        "correct": 1,
+        "explanation": "Les quantités de matière ont réagi dans les proportions stœchiométriques.",
+        "concept": "Stœchiométrie",
+        "id": "pre0"
+      },
+      {
+        "text": "L’agitation permet de…",
+        "options": [
+          "homogénéiser la solution",
+          "augmenter Ca",
+          "changer la réaction"
+        ],
+        "correct": 0,
+        "explanation": "Elle accélère l’homogénéisation et la stabilisation de la mesure.",
+        "concept": "Protocole",
+        "id": "pre1"
+      },
+      {
+        "text": "Près du saut de pH, il faut…",
+        "options": [
+          "augmenter fortement les ajouts",
+          "arrêter les mesures",
+          "réduire les incréments"
+        ],
+        "correct": 2,
+        "explanation": "Des points plus proches améliorent la localisation de l’équivalence.",
+        "concept": "Échantillonnage",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "À la demi-équivalence, on lit approximativement…",
+        "options": [
+          "pKa",
+          "pH=14",
+          "Véq"
+        ],
+        "correct": 0,
+        "explanation": "Le rapport base conjuguée/acide est alors proche de un.",
+        "concept": "Équilibre acide-base",
+        "id": "post0"
+      },
+      {
+        "text": "Pour un acide faible dosé par une base forte, pH à l’équivalence est…",
+        "options": [
+          "toujours 7",
+          "généralement supérieur à 7",
+          "toujours inférieur à 7"
+        ],
+        "correct": 1,
+        "explanation": "La base conjuguée réagit avec l’eau.",
+        "concept": "Équilibre acide-base",
+        "id": "post1"
+      },
+      {
+        "text": "Si Véq mesuré augmente à Cb et Va fixes, Ca calculé…",
+        "options": [
+          "diminue",
+          "ne change pas",
+          "augmente"
+        ],
+        "correct": 2,
+        "explanation": "Ca = CbVéq/Va.",
+        "concept": "Exploitation",
+        "id": "post2"
+      }
+    ],
+    "isNew": false
+  },
+  {
+    "code": "CP1-CS-02",
+    "module": "CS",
+    "titre": "Dosage conductimétrique",
+    "grandeurs": "σ(V), Véq",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Chimie en solution"
+  },
+  {
+    "code": "CP1-CS-03",
+    "module": "CS",
+    "titre": "Dosage d'oxydoréduction",
+    "grandeurs": "Véq, concentration",
+    "duree": 120,
+    "niveau": "CP1",
+    "moduleName": "Chimie en solution"
+  },
+  {
+    "code": "CP1-CS-04",
+    "module": "CS",
+    "titre": "Solubilité et produit de solubilité",
+    "grandeurs": "Ks, effet d'ion commun",
+    "duree": 90,
+    "niveau": "CP1",
+    "moduleName": "Chimie en solution"
+  },
+  {
+    "code": "CP2-OG-01",
+    "module": "OG",
+    "titre": "Lois de Snell-Descartes et réflexion totale",
+    "grandeurs": "i, r, n, angle limite",
+    "duree": 120,
+    "pilote": true,
+    "objectifs": [
+      "Vérifier les lois de la réfraction avec un demi-cylindre en plexiglas",
+      "Déterminer l'indice n par régression de sin i = n·sin r",
+      "Observer la réflexion totale et mesurer l'angle limite"
+    ],
+    "niveau": "CP2",
+    "moduleName": "Optique géométrique",
+    "model": "n₁ sin i = n₂ sin r ; de l’air au plexiglas sin i = n sin r ; angle limite λ=arcsin(1/n).",
+    "limits": "Milieux homogènes, rayon monochromatique et lecture angulaire au demi-degré.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "n₁ sin i = n₂ sin r ; de l’air au plexiglas sin i = n sin r ; angle limite λ=arcsin(1/n)."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Relevez i et r de 0 à 80° dans le sens air–plexiglas, puis encadrez l’angle limite dans le sens inverse."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Milieux homogènes, rayon monochromatique et lecture angulaire au demi-degré."
+      }
+    ],
+    "pre": [
+      {
+        "text": "Les angles se mesurent depuis…",
+        "options": [
+          "la surface",
+          "la normale",
+          "le bord du banc"
+        ],
+        "correct": 1,
+        "explanation": "Les lois de Snell utilisent la normale à l’interface.",
+        "concept": "Géométrie",
+        "id": "pre0"
+      },
+      {
+        "text": "Pour entrer dans un milieu plus réfringent, le rayon…",
+        "options": [
+          "se rapproche de la normale",
+          "reste toujours droit",
+          "disparaît toujours"
+        ],
+        "correct": 0,
+        "explanation": "À indice plus élevé, sin r est plus petit.",
+        "concept": "Réfraction",
+        "id": "pre1"
+      },
+      {
+        "text": "La réflexion totale est possible en allant…",
+        "options": [
+          "de l’air au plexiglas",
+          "dans le vide seulement",
+          "du plexiglas vers l’air"
+        ],
+        "correct": 2,
+        "explanation": "Elle exige n₁ > n₂ et une incidence assez grande.",
+        "concept": "Réflexion totale",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "La pente de sin i=f(sin r), de l’air au plexiglas, est…",
+        "options": [
+          "n",
+          "1/n²",
+          "g"
+        ],
+        "correct": 0,
+        "explanation": "La relation est sin i=n sin r.",
+        "concept": "Régression",
+        "id": "post0"
+      },
+      {
+        "text": "Si n augmente, l’angle limite…",
+        "options": [
+          "augmente",
+          "diminue",
+          "ne change pas"
+        ],
+        "correct": 1,
+        "explanation": "λ=arcsin(1/n).",
+        "concept": "Réflexion totale",
+        "id": "post1"
+      },
+      {
+        "text": "Un rayon passant par le centre de la face courbe arrive…",
+        "options": [
+          "tangentiellement",
+          "à 45°",
+          "normalement à cette face"
+        ],
+        "correct": 2,
+        "explanation": "Le rayon est aligné avec le rayon géométrique du demi-cylindre.",
+        "concept": "Géométrie",
+        "id": "post2"
+      }
+    ],
+    "isNew": false
+  },
+  {
+    "code": "CP2-OG-02",
+    "module": "OG",
+    "titre": "Focométrie des lentilles minces",
+    "grandeurs": "f' (3 méthodes)",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Optique géométrique"
+  },
+  {
+    "code": "CP2-OG-03",
+    "module": "OG",
+    "titre": "Prisme au minimum de déviation",
+    "grandeurs": "Dm, n(λ)",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Optique géométrique"
+  },
+  {
+    "code": "CP2-OG-04",
+    "module": "OG",
+    "titre": "Lunette astronomique et microscope",
+    "grandeurs": "grossissement, cercle oculaire",
+    "duree": 90,
+    "niveau": "CP2",
+    "moduleName": "Optique géométrique"
+  },
+  {
+    "code": "CP2-EC-01",
+    "module": "EC",
+    "titre": "Lois de Kirchhoff, théorèmes de Thévenin et Norton",
+    "grandeurs": "I, U, Eth, Rth",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Électrocinétique"
+  },
+  {
+    "code": "CP2-EC-02",
+    "module": "EC",
+    "titre": "Régimes transitoires RL et RLC",
+    "grandeurs": "τ, pseudo-période",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Électrocinétique"
+  },
+  {
+    "code": "CP2-EC-03",
+    "module": "EC",
+    "titre": "Résonance en intensité d'un circuit RLC série",
+    "grandeurs": "I(f), f0, Q",
+    "duree": 120,
+    "pilote": true,
+    "objectifs": [
+      "Tracer la courbe de résonance I = f(fréquence)",
+      "Déterminer la fréquence de résonance f0 et la comparer à 1/(2π√LC)",
+      "Mesurer la bande passante et le facteur de qualité Q",
+      "Étudier l'influence de la résistance R"
+    ],
+    "niveau": "CP2",
+    "moduleName": "Électrocinétique",
+    "model": "Z = √[(R+rL)² + (Lω−1/Cω)²], I=U/Z ; f₀=1/(2π√LC), Q=f₀/Δf.",
+    "limits": "Régime sinusoïdal permanent, composants linéaires ; valeurs de L et C propres à la séance.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "Z = √[(R+rL)² + (Lω−1/Cω)²], I=U/Z ; f₀=1/(2π√LC), Q=f₀/Δf."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Gardez U constante et balayez les fréquences pour R=47 Ω. Resserrez les points au maximum puis comparez avec R=100 Ω."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Régime sinusoïdal permanent, composants linéaires ; valeurs de L et C propres à la séance."
+      }
+    ],
+    "pre": [
+      {
+        "text": "Pendant une série I=f(f), U doit rester…",
+        "options": [
+          "constante",
+          "nulle",
+          "proportionnelle à f"
+        ],
+        "correct": 0,
+        "explanation": "Faire varier U modifierait aussi I et fausserait la comparaison.",
+        "concept": "Variables contrôlées",
+        "id": "pre0"
+      },
+      {
+        "text": "À la résonance série, l’intensité est…",
+        "options": [
+          "minimale",
+          "maximale",
+          "nulle"
+        ],
+        "correct": 1,
+        "explanation": "Les réactances inductive et capacitive se compensent.",
+        "concept": "Résonance",
+        "id": "pre1"
+      },
+      {
+        "text": "L’ampèremètre alternatif affiche une valeur…",
+        "options": [
+          "crête à crête",
+          "instantanée",
+          "efficace"
+        ],
+        "correct": 2,
+        "explanation": "Le montage utilise les valeurs efficaces en régime sinusoïdal.",
+        "concept": "Instrumentation",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Les bornes de bande passante correspondent à…",
+        "options": [
+          "Imax/√2",
+          "Imax/2",
+          "2Imax"
+        ],
+        "correct": 0,
+        "explanation": "La puissance est alors divisée par deux.",
+        "concept": "Bande passante",
+        "id": "post0"
+      },
+      {
+        "text": "Augmenter R tend à…",
+        "options": [
+          "augmenter Q",
+          "élargir la résonance",
+          "augmenter Imax"
+        ],
+        "correct": 1,
+        "explanation": "L’amortissement augmente : Q diminue et la bande passante augmente.",
+        "concept": "Amortissement",
+        "id": "post1"
+      },
+      {
+        "text": "À la résonance, u et i sont…",
+        "options": [
+          "en opposition",
+          "en quadrature",
+          "en phase"
+        ],
+        "correct": 2,
+        "explanation": "L’impédance totale devient réelle.",
+        "concept": "Déphasage",
+        "id": "post2"
+      }
+    ],
+    "isNew": false
+  },
+  {
+    "code": "CP2-EC-04",
+    "module": "EC",
+    "titre": "Filtres passifs du 1er et du 2nd ordre",
+    "grandeurs": "gain, phase, fc",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Électrocinétique"
+  },
+  {
+    "code": "CP2-TH-01",
+    "module": "TH",
+    "titre": "Calorimétrie et capacité thermique des métaux",
+    "grandeurs": "valeur en eau, c",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Thermodynamique",
+    "pilote": true,
+    "model": "Étalonnage électrique : UIΔt=(meau·ceau+Ccal)ΔT. Mélange : mm·cm(Tm−Tf)=(meau·ceau+Ccal)(Tf−Teau).",
+    "limits": "Système adiabatique idéal, équilibre homogène, ceau=4180 J/(kg·K). Chaleur massique indépendante de la température dans la plage étudiée.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "Étalonnage électrique : UIΔt=(meau·ceau+Ccal)ΔT. Mélange : mm·cm(Tm−Tf)=(meau·ceau+Ccal)(Tf−Teau)."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Étalonnez d’abord le calorimètre par chauffage électrique, puis introduisez un métal chaud. Attendez l’équilibre et répétez avec plusieurs masses."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Système adiabatique idéal, équilibre homogène, ceau=4180 J/(kg·K). Chaleur massique indépendante de la température dans la plage étudiée."
+      }
+    ],
+    "objectifs": [
+      "Étalonnez d’abord le calorimètre par chauffage électrique, puis introduisez un métal chaud",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "L’énergie électrique apportée vaut…",
+        "options": [
+          "UIΔt",
+          "U/I",
+          "U+I"
+        ],
+        "correct": 0,
+        "explanation": "La puissance UI est intégrée sur la durée.",
+        "concept": "Énergie",
+        "id": "pre0"
+      },
+      {
+        "text": "Le calorimètre absorbe-t-il de la chaleur ?",
+        "options": [
+          "Non jamais",
+          "Oui, sa capacité doit être prise en compte",
+          "Seulement sous vide"
+        ],
+        "correct": 1,
+        "explanation": "Ccal participe au bilan thermique.",
+        "concept": "Bilan thermique",
+        "id": "pre1"
+      },
+      {
+        "text": "Une température finale doit être relevée…",
+        "options": [
+          "immédiatement",
+          "avant le mélange",
+          "à l’équilibre"
+        ],
+        "correct": 2,
+        "explanation": "Les températures doivent être homogènes et stables.",
+        "concept": "Protocole",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "L’unité de chaleur massique est…",
+        "options": [
+          "J/(kg·K)",
+          "J/K",
+          "kg/K"
+        ],
+        "correct": 0,
+        "explanation": "C’est l’énergie par masse et variation de température.",
+        "concept": "Unités",
+        "id": "post0"
+      },
+      {
+        "text": "Ignorer Ccal dans le mélange tend ici à…",
+        "options": [
+          "surestimer cm",
+          "sous-estimer cm",
+          "laisser cm exact"
+        ],
+        "correct": 1,
+        "explanation": "On omet une partie de la chaleur absorbée.",
+        "concept": "Bilan thermique",
+        "id": "post1"
+      },
+      {
+        "text": "Si la chaleur s’échappe pendant l’essai…",
+        "options": [
+          "le modèle adiabatique reste exact",
+          "la masse augmente",
+          "le bilan idéal devient incomplet"
+        ],
+        "correct": 2,
+        "explanation": "Il faut inclure les échanges thermiques avec l’environnement.",
+        "concept": "Limites du modèle",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP2-TH-02",
+    "module": "TH",
+    "titre": "Lois des gaz parfaits",
+    "grandeurs": "P(V), P(T)",
+    "duree": 90,
+    "niveau": "CP2",
+    "moduleName": "Thermodynamique"
+  },
+  {
+    "code": "CP2-TH-03",
+    "module": "TH",
+    "titre": "Détermination de γ = Cp/Cv",
+    "grandeurs": "γ",
+    "duree": 90,
+    "niveau": "CP2",
+    "moduleName": "Thermodynamique"
+  },
+  {
+    "code": "CP2-TH-04",
+    "module": "TH",
+    "titre": "Cycle d'une machine thermique",
+    "grandeurs": "W, Q, rendement",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Thermodynamique"
+  },
+  {
+    "code": "CP2-MF-01",
+    "module": "MF",
+    "titre": "Hydrostatique et principe d'Archimède",
+    "grandeurs": "P(h), poussée, ρ",
+    "duree": 90,
+    "niveau": "CP2",
+    "moduleName": "Mécanique des fluides"
+  },
+  {
+    "code": "CP2-MF-02",
+    "module": "MF",
+    "titre": "Théorème de Bernoulli : Venturi et Pitot",
+    "grandeurs": "Δp, v, débit",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Mécanique des fluides"
+  },
+  {
+    "code": "CP2-MF-03",
+    "module": "MF",
+    "titre": "Viscosimètre à chute de bille",
+    "grandeurs": "v_lim, η",
+    "duree": 90,
+    "niveau": "CP2",
+    "moduleName": "Mécanique des fluides",
+    "pilote": true,
+    "model": "À faible Reynolds : vlim=2(ρb−ρl)gr²/(9η), η=2(ρb−ρl)gr²/(9vlim), vlim=d/Δt.",
+    "limits": "Loi de Stokes : Re<1 exigé, parois lointaines, liquide newtonien et température constante à 25 °C.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "À faible Reynolds : vlim=2(ρb−ρl)gr²/(9η), η=2(ρb−ρl)gr²/(9vlim), vlim=d/Δt."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Choisissez un rayon de bille et une distance entre repères. Lâchez la bille et mesurez le temps entre repères après son établissement à vitesse limite."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Loi de Stokes : Re<1 exigé, parois lointaines, liquide newtonien et température constante à 25 °C."
+      }
+    ],
+    "objectifs": [
+      "Choisissez un rayon de bille et une distance entre repères",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "La poussée d’Archimède est dirigée…",
+        "options": [
+          "vers le haut",
+          "vers le bas",
+          "horizontalement"
+        ],
+        "correct": 0,
+        "explanation": "Elle s’oppose au poids de la bille.",
+        "concept": "Forces",
+        "id": "pre0"
+      },
+      {
+        "text": "À vitesse limite, la résultante des forces vaut…",
+        "options": [
+          "mg",
+          "zéro",
+          "η"
+        ],
+        "correct": 1,
+        "explanation": "L’accélération est nulle.",
+        "concept": "Équilibre dynamique",
+        "id": "pre1"
+      },
+      {
+        "text": "La loi de Stokes exige…",
+        "options": [
+          "une turbulence forte",
+          "un liquide absent",
+          "un faible nombre de Reynolds"
+        ],
+        "correct": 2,
+        "explanation": "La traînée linéaire est valable en régime rampant.",
+        "concept": "Régime d’écoulement",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Si η augmente à bille identique, vlim…",
+        "options": [
+          "diminue",
+          "augmente",
+          "reste fixe"
+        ],
+        "correct": 0,
+        "explanation": "vlim est inversement proportionnelle à η.",
+        "concept": "Viscosité",
+        "id": "post0"
+      },
+      {
+        "text": "Pourquoi mesurer entre deux repères éloignés du lâcher ?",
+        "options": [
+          "Pour modifier g",
+          "Pour atteindre la vitesse limite",
+          "Pour chauffer le liquide"
+        ],
+        "correct": 1,
+        "explanation": "Le début de chute comporte un régime transitoire.",
+        "concept": "Protocole",
+        "id": "post1"
+      },
+      {
+        "text": "L’unité SI de viscosité dynamique est…",
+        "options": [
+          "m/s",
+          "kg",
+          "Pa·s"
+        ],
+        "correct": 2,
+        "explanation": "η s’exprime en pascal-seconde.",
+        "concept": "Unités",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP2-MF-04",
+    "module": "MF",
+    "titre": "Expérience de Reynolds et pertes de charge",
+    "grandeurs": "Re, Δp linéaire",
+    "duree": 120,
+    "niveau": "CP2",
+    "moduleName": "Mécanique des fluides"
+  },
+  {
+    "code": "CP2-M2-01",
+    "module": "M2",
+    "duree": 90,
+    "grandeurs": "Mesures et exploitation",
+    "titre": "Roue de Maxwell",
+    "niveau": "CP2",
+    "moduleName": "Mécanique 2",
+    "pilote": true,
+    "model": "v=rω ; a=mg/(m+IΔ/r²) ; z=½at² ; IΔ=mr²[g/(2s)−1], s pente de z=f(t²).",
+    "limits": "Première descente uniquement, fils sans glissement et pertes négligées. m=0,436 kg ; r=4,0 mm visible. Inertie cachée : 0,0004–0,0008 kg·m².",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "v=rω ; a=mg/(m+IΔ/r²) ; z=½at² ; IΔ=mr²[g/(2s)−1], s pente de z=f(t²)."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Réglez les fils symétriquement, armez puis remettez le compteur à zéro. Lâchez sans impulsion et relevez les cinq positions de 0,20 à 0,60 m."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Première descente uniquement, fils sans glissement et pertes négligées. m=0,436 kg ; r=4,0 mm visible. Inertie cachée : 0,0004–0,0008 kg·m²."
+      }
+    ],
+    "objectifs": [
+      "Réglez les fils symétriquement, armez puis remettez le compteur à zéro",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "Le rayon dans v=rω est celui…",
+        "options": [
+          "du disque",
+          "de l’axe",
+          "du support"
+        ],
+        "correct": 1,
+        "explanation": "Le fil se déroule sur l’axe.",
+        "concept": "Roulement sans glissement",
+        "id": "pre0"
+      },
+      {
+        "text": "La pente de z=f(t²) vaut…",
+        "options": [
+          "a/2",
+          "a²",
+          "2a"
+        ],
+        "correct": 0,
+        "explanation": "z=½at² pour un départ au repos.",
+        "concept": "Régression",
+        "id": "pre1"
+      },
+      {
+        "text": "Le compteur doit être remis à zéro…",
+        "options": [
+          "une seule fois",
+          "après le résultat final",
+          "avant chaque lâcher"
+        ],
+        "correct": 2,
+        "explanation": "Chaque temps est mesuré indépendamment depuis le départ.",
+        "concept": "Protocole",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Dans le modèle idéal, mgz vaut…",
+        "options": [
+          "EcT uniquement",
+          "EcT+EcR",
+          "z/t"
+        ],
+        "correct": 1,
+        "explanation": "L’énergie potentielle perdue devient translation et rotation.",
+        "concept": "Énergie",
+        "id": "post0"
+      },
+      {
+        "text": "À inertie plus élevée, la descente devient…",
+        "options": [
+          "plus lente",
+          "plus rapide",
+          "indépendante du temps"
+        ],
+        "correct": 0,
+        "explanation": "a=mg/(m+IΔ/r²).",
+        "concept": "Rotation",
+        "id": "post1"
+      },
+      {
+        "text": "La méthode choisie pour IΔ est…",
+        "options": [
+          "la couleur de la roue",
+          "Δt seul sans largeur",
+          "la pente de z=f(t²)"
+        ],
+        "correct": 2,
+        "explanation": "Les temps d’occultation servent à la vitesse et sont moins précis.",
+        "concept": "Méthode expérimentale",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP1-CS-05",
+    "module": "CS",
+    "duree": 90,
+    "grandeurs": "Mesures et exploitation",
+    "titre": "Dilution de NaCl et mesure de conductivité",
+    "niveau": "CP1",
+    "moduleName": "Chimie en solution",
+    "pilote": true,
+    "model": "C=C₀Vp/Vf ; κ≈kC dans le domaine dilué ; C inconnue=κ inconnue/k.",
+    "limits": "NaCl dilué à 25 °C ; conductivité linéaire approchée sur 0,001–0,005 mol/L ; cellule étalonnée.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "C=C₀Vp/Vf ; κ≈kC dans le domaine dilué ; C inconnue=κ inconnue/k."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Préparez cinq dilutions dans une fiole de 100 mL, rincez et immergez la sonde, attendez la stabilisation. Mesurez ensuite la solution inconnue."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "NaCl dilué à 25 °C ; conductivité linéaire approchée sur 0,001–0,005 mol/L ; cellule étalonnée."
+      }
+    ],
+    "objectifs": [
+      "Préparez cinq dilutions dans une fiole de 100 mL, rincez et immergez la sonde, attendez la stabilisation",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "La dilution conserve…",
+        "options": [
+          "la quantité de soluté prélevée",
+          "le volume",
+          "la concentration"
+        ],
+        "correct": 0,
+        "explanation": "Le solvant est ajouté sans ajouter de soluté.",
+        "concept": "Dilution",
+        "id": "pre0"
+      },
+      {
+        "text": "La verrerie pour un volume final précis est…",
+        "options": [
+          "un bécher",
+          "une fiole jaugée",
+          "une éprouvette quelconque"
+        ],
+        "correct": 1,
+        "explanation": "La fiole est calibrée pour un volume défini.",
+        "concept": "Instrumentation",
+        "id": "pre1"
+      },
+      {
+        "text": "Avant de changer de solution, la sonde doit être…",
+        "options": [
+          "chauffée",
+          "laissée sale",
+          "rincée"
+        ],
+        "correct": 2,
+        "explanation": "Le rinçage limite la contamination entre solutions.",
+        "concept": "Protocole",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "C₀=0,01 M, Vp=20 mL, Vf=100 mL donnent…",
+        "options": [
+          "0,002 M",
+          "0,02 M",
+          "0,2 M"
+        ],
+        "correct": 0,
+        "explanation": "C=C₀Vp/Vf.",
+        "concept": "Dilution",
+        "id": "post0"
+      },
+      {
+        "text": "La droite d’étalonnage permet de…",
+        "options": [
+          "changer le sel",
+          "déduire une concentration inconnue",
+          "mesurer une masse directement"
+        ],
+        "correct": 1,
+        "explanation": "On relie une conductivité à une concentration connue.",
+        "concept": "Étalonnage",
+        "id": "post1"
+      },
+      {
+        "text": "L’approximation linéaire peut devenir insuffisante à…",
+        "options": [
+          "faible courant",
+          "volume nul uniquement",
+          "forte concentration"
+        ],
+        "correct": 2,
+        "explanation": "Les interactions ioniques changent la relation concentration–conductivité.",
+        "concept": "Limites du modèle",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP2-OP-01",
+    "module": "OP",
+    "duree": 90,
+    "grandeurs": "Mesures et exploitation",
+    "titre": "Diffraction par une fente simple",
+    "niveau": "CP2",
+    "moduleName": "Optique physique",
+    "pilote": true,
+    "model": "a sin θm=mλ ; θm=arctan(xm/D) ; aux petits angles xm≈mλD/a.",
+    "limits": "Diffraction de Fraunhofer, fente unique, lumière monochromatique. Éviter de confondre minima et maxima.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "a sin θm=mλ ; θm=arctan(xm/D) ; aux petits angles xm≈mλD/a."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Allumez le laser 532 nm. Repérez au moins cinq minima de la figure, relevez leur position, puis utilisez sin θ=f(m)."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Diffraction de Fraunhofer, fente unique, lumière monochromatique. Éviter de confondre minima et maxima."
+      }
+    ],
+    "objectifs": [
+      "Allumez le laser 532 nm",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "La longueur d’onde du laser vaut…",
+        "options": [
+          "532 nm",
+          "532 m",
+          "532 mm"
+        ],
+        "correct": 0,
+        "explanation": "Le laser vert de ce protocole a λ=532 nm.",
+        "concept": "Unités",
+        "id": "pre0"
+      },
+      {
+        "text": "Les positions sombres correspondent à…",
+        "options": [
+          "des maxima",
+          "des minima",
+          "la source"
+        ],
+        "correct": 1,
+        "explanation": "Les interférences destructives annulent idéalement l’intensité.",
+        "concept": "Diffraction",
+        "id": "pre1"
+      },
+      {
+        "text": "La distance D est celle entre…",
+        "options": [
+          "le laser et son câble",
+          "la règle et le sol",
+          "la fente et l’écran"
+        ],
+        "correct": 2,
+        "explanation": "Elle relie l’angle de diffraction à la position sur l’écran.",
+        "concept": "Géométrie",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Une fente plus étroite donne une tache centrale…",
+        "options": [
+          "plus large",
+          "plus étroite",
+          "identique"
+        ],
+        "correct": 0,
+        "explanation": "θ est approximativement proportionnel à λ/a.",
+        "concept": "Diffraction",
+        "id": "post0"
+      },
+      {
+        "text": "La pente s de sin θ=f(m) vaut…",
+        "options": [
+          "a/λ",
+          "λ/a",
+          "D/a"
+        ],
+        "correct": 1,
+        "explanation": "a sin θ=mλ.",
+        "concept": "Régression",
+        "id": "post1"
+      },
+      {
+        "text": "La relation exacte utilisée pour θ est…",
+        "options": [
+          "θ=xD",
+          "θ=Dx²",
+          "θ=arctan(x/D)"
+        ],
+        "correct": 2,
+        "explanation": "La géométrie du triangle donne tan θ=x/D.",
+        "concept": "Géométrie",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  },
+  {
+    "code": "CP2-MF-05",
+    "module": "MF",
+    "duree": 90,
+    "grandeurs": "Mesures et exploitation",
+    "titre": "Poussée hydrostatique et centre de poussée",
+    "niveau": "CP2",
+    "moduleName": "Mécanique des fluides",
+    "pilote": true,
+    "model": "Surface verticale de largeur b, hauteur H ; pression p=ρgy. Force F=ρgb∫y dy ; moment M=ρgb∫y² dy ; centre yp=M/F.",
+    "limits": "Eau au repos, face plane verticale ; pivot fixe à 20 cm au-dessus du bas de la face, moments des pressions sur les arcs du quadrant nuls. Le modèle géométrique est expliqué dans la visite.",
+    "lesson": [
+      {
+        "title": "Comprendre le modèle",
+        "text": "Surface verticale de largeur b, hauteur H ; pression p=ρgy. Force F=ρgb∫y dy ; moment M=ρgb∫y² dy ; centre yp=M/F."
+      },
+      {
+        "title": "Préparer la manipulation",
+        "text": "Réglez le niveau, ajustez la masse d’équilibrage du levier et relevez cinq niveaux d’immersion partielle puis complète."
+      },
+      {
+        "title": "Validité et précautions",
+        "text": "Eau au repos, face plane verticale ; pivot fixe à 20 cm au-dessus du bas de la face, moments des pressions sur les arcs du quadrant nuls. Le modèle géométrique est expliqué dans la visite."
+      }
+    ],
+    "objectifs": [
+      "Réglez le niveau, ajustez la masse d’équilibrage du levier et relevez cinq niveaux d’immersion partielle puis complète",
+      "Construire une série de mesures reproductibles",
+      "Exploiter les résultats avec unités et incertitudes"
+    ],
+    "pre": [
+      {
+        "text": "La pression hydrostatique augmente avec…",
+        "options": [
+          "la profondeur",
+          "la couleur",
+          "le diamètre du câble"
+        ],
+        "correct": 0,
+        "explanation": "p=ρgy relativement à la pression atmosphérique.",
+        "concept": "Hydrostatique",
+        "id": "pre0"
+      },
+      {
+        "text": "La force résultante s’obtient en…",
+        "options": [
+          "multipliant seulement par g",
+          "intégrant la pression sur la surface",
+          "lisant la couleur"
+        ],
+        "correct": 1,
+        "explanation": "La pression varie avec la profondeur.",
+        "concept": "Intégration",
+        "id": "pre1"
+      },
+      {
+        "text": "L’équilibrage du levier utilise…",
+        "options": [
+          "une égalité de températures",
+          "une somme de volumes",
+          "une égalité des moments"
+        ],
+        "correct": 2,
+        "explanation": "Au repos, le moment hydrostatique équilibre celui des masses.",
+        "concept": "Moments",
+        "id": "pre2"
+      }
+    ],
+    "post": [
+      {
+        "text": "Pour une face partiellement immergée de profondeur h, yp vaut…",
+        "options": [
+          "2h/3",
+          "h/2",
+          "h"
+        ],
+        "correct": 0,
+        "explanation": "La répartition triangulaire place la résultante à 2h/3 sous la surface.",
+        "concept": "Centre de poussée",
+        "id": "post0"
+      },
+      {
+        "text": "Le centre de poussée est généralement…",
+        "options": [
+          "au-dessus du centre géométrique",
+          "plus profond que le centre géométrique",
+          "hors de l’eau"
+        ],
+        "correct": 1,
+        "explanation": "Les parties profondes subissent une pression plus forte.",
+        "concept": "Hydrostatique",
+        "id": "post1"
+      },
+      {
+        "text": "Le moment d’une masse m à distance l vaut…",
+        "options": [
+          "m/l",
+          "ml/g",
+          "mgl"
+        ],
+        "correct": 2,
+        "explanation": "Moment = force × bras de levier perpendiculaire.",
+        "concept": "Moments",
+        "id": "post2"
+      }
+    ],
+    "isNew": true
+  }
+]

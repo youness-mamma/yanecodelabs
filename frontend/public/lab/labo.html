@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulation — EduLab · YaneCode Labs</title>
+<link rel="icon" href="/lab/assets/design/yanecode-labs-mark.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/edulab.css"><link rel="stylesheet" href="css/design.css">
+</head>
+<body class="lab-body">
+<header class="lab-top">
+  <a class="brand" href="/app" target="_top" title="Retour à l'espace étudiant"><img src="/lab/assets/design/yanecode-labs-logo.svg" alt="YaneCode Labs"></a>
+  <div class="tp-id"><span class="c" id="tpCode"></span><span class="t" id="tpTitle"></span></div>
+  <div class="spacer"></div>
+  <span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span id="who"></span></span>
+  <span class="pill"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span id="when"></span></span>
+  <span class="pill"><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg><b id="timer">00:00</b></span>
+  <button class="btn btn-ghost btn-sm" id="quit">Enregistrer et quitter</button>
+</header>
+
+<div class="lab-main">
+  <section class="viewport" id="viewport">
+    <div class="loader" id="loader"><div style="text-align:center"><div class="ring"></div><b>Préparation du montage…</b><div style="font-size:13px;color:#64748b;margin-top:4px">Chargement de la scène 3D</div></div></div>
+    <div class="vp-tools">
+      <button class="btn btn-sm" id="btnTour" title="Revoir la visite guidée"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg>Visite guidée</button>
+      <button class="icon-btn" id="btnView" title="Vue initiale"><svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+      <button class="icon-btn" id="btnLabels" title="Afficher / masquer les étiquettes"><svg viewBox="0 0 24 24"><path d="M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></button>
+      <button class="icon-btn" id="btnFull" title="Plein écran"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div id="labels"></div>
+    <div class="lab-extra-tools"><button class="btn btn-sm" id="btnXR">Immersion VR</button><button class="btn btn-sm" id="btnAR">Mode AR</button><button class="btn btn-sm" id="btnAI">Assistant pédagogique</button><span id="syncStatus" role="status">Connexion…</span></div><div class="vp-hint">Clic gauche : tourner · molette : zoom · clic droit : déplacer</div>
+
+    <div class="tour-card" id="tour">
+      <div class="tour-top"><i id="tourBar"></i></div>
+      <div class="tour-inner">
+        <div class="tour-kicker"><span>Visite guidée</span><span id="tourCount"></span></div>
+        <h4 id="tourTitle"></h4>
+        <p id="tourText"></p>
+        <div class="tour-nav">
+          <div class="dots" id="tourDots"></div>
+          <button class="btn btn-ghost btn-sm" id="tourSkip">Passer</button>
+          <button class="btn btn-ghost btn-sm" id="tourPrev">Précédent</button>
+          <button class="btn btn-primary btn-sm" id="tourNext">Suivant</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <aside class="lab-side">
+    <div class="instr" id="instrPanel">
+      <div class="instr-title"><span>Instruments de mesure</span><span id="liveDot">● en direct</span></div>
+      <div class="instr-grid" id="instruments"></div>
+    </div>
+    <div class="tabs">
+      <button data-tab="steps" class="on">Consignes</button>
+      <button data-tab="ctrl">Réglages</button>
+      <button data-tab="meas">Mesures <span class="n" id="nRows">0</span></button>
+    </div>
+    <div class="tab-pane on" id="tab-steps"><div class="steps-list" id="steps"></div>
+      <div class="note-box" style="margin-top:14px"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg><span>Les consignes se cochent automatiquement au fur et à mesure de votre manipulation.</span></div></div>
+    <div class="tab-pane" id="tab-ctrl"><div id="controls"></div><div class="sub-lbl">Actions</div><div class="actions" id="actions"></div></div>
+    <div class="tab-pane" id="tab-meas"><div class="table-wrap"><table class="mtable" id="mtable"></table></div>
+      <div class="m-actions">
+        <div class="m-count" id="mCount"></div>
+        <button class="btn btn-accent" id="btnRecord"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Enregistrer la mesure</button>
+        <button class="btn btn-gold" id="btnAnalyse" disabled><svg viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>Passer à l'exploitation</button>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<!-- Exploitation -->
+<div class="overlay" id="anOverlay"><div class="modal" style="max-width:1100px">
+  <div class="modal-head"><div><h3>Exploitation des résultats</h3><div class="sub" id="anSub"></div></div><button class="icon-btn" id="anClose"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="modal-body">
+    <div class="analysis-grid">
+      <div><div class="chart-box"><canvas id="anChart"></canvas></div><p style="font-size:13px;color:var(--text-2);margin-top:8px" id="anNote"></p></div>
+      <div>
+        <div class="sub-lbl">Résultats du traitement</div>
+        <div class="res-list" id="anComputed"></div>
+        <div class="sub-lbl" style="margin-top:18px" id="anResLbl"></div>
+        <div class="result-input"><input class="input" id="anResult" type="number" step="any" placeholder="Votre valeur"><span class="unit" id="anUnit"></span></div>
+      </div>
+    </div>
+    <div class="sub-lbl" style="margin-top:22px">Questions</div>
+    <div id="anQuestions" style="display:flex;flex-direction:column;gap:14px"></div>
+    <div class="field" style="margin-top:14px"><label for="anConcl">Conclusion</label><textarea class="input" id="anConcl" placeholder="Résumez vos résultats, comparez-les à la théorie et discutez les sources d'erreur…"></textarea></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" id="anBack">Retour aux mesures</button><button class="btn btn-accent" id="anSubmit">Soumettre le compte rendu</button></div>
+</div></div>
+
+<!-- Résultat -->
+<div class="overlay" id="doneOverlay"><div class="modal" style="max-width:520px">
+  <div class="modal-body" style="text-align:center;padding:30px">
+    <p class="grade-warning">Note provisoire : la justesse des réponses rédigées sera vérifiée par le professeur.</p><div class="score-ring" id="ring"></div>
+    <h3 style="font-size:21px;margin-top:16px">Compte rendu soumis</h3>
+    <p style="color:var(--text-2);margin-top:6px">Note automatique provisoire. Votre enseignant validera la note finale.</p>
+    <div class="score-lines" id="scoreLines" style="text-align:left"></div>
+  </div>
+  <div class="modal-foot"><button class="btn btn-ghost" id="doneReport">Voir le compte rendu</button><a class="btn btn-primary" href="/app" target="_top">Retour à mon espace</a></div>
+</div></div>
+
+<script src="vendor/three.min.js"></script>
+<script src="vendor/OrbitControls.js"></script>
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/report.js"></script>
+<script src="js/lab-engine.js"></script>
+<script src="js/tp-kit.js"></script>
+<script src="js/tps/pendule.js"></script>
+<script src="js/tps/dosage.js"></script>
+<script src="js/tps/rlc.js"></script>
+<script src="js/tps/snell.js"></script>
+<script src="js/tps/maxwell.js"></script>
+<script src="js/tps/incline.js"></script>
+<script src="js/tps/projectile.js"></script>
+<script src="js/tps/equipotential.js"></script>
+<script src="js/tps/solenoid.js"></script>
+<script src="js/tps/conductivity.js"></script>
+<script src="js/tps/diffraction.js"></script>
+<script src="js/tps/calorimetry.js"></script>
+<script src="js/tps/viscosity.js"></script>
+<script src="js/tps/hydrostatic.js"></script>
+<script src="js/xr.js"></script>
+<script src="js/bridge.js"></script>
+<script type="importmap">{"imports":{"three":"/lab/vendor/three.module.js"}}</script>
+<script>import("./js/assets.js").then(()=>EduBridge.start(),()=>EduBridge.start());</script>
+</body>
+</html>

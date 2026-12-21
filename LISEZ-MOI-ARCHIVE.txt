@@ -1,0 +1,6 @@
+EduLab — code source et application complète
+
+Contenu : frontend React, backend FastAPI, version compilée dist/, 14 TP HTML autonomes, ressources 3D, prototype, tests et documentation.
+Démarrage : installer Python et Node.js, ouvrir PowerShell dans ce dossier, puis suivre README.md. Si les dépendances sont déjà installées, lancer demarrer-edulab.cmd.
+Les dépendances node_modules/, le runtime Blender téléchargé, les caches, les captures de test et les fichiers temporaires sont exclus.
+La base de données locale data/ et le fichier .env sont exclus pour protéger les comptes, séances et clés privées. Une nouvelle base de démonstration est créée automatiquement au premier lancement.

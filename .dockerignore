@@ -1,0 +1,13 @@
+node_modules
+dist
+data
+.env
+tests
+TP_HTML_AUTONOMES
+prototype
+landing
+assets
+tools
+**/__pycache__
+.pytest_cache
+*.backup.css

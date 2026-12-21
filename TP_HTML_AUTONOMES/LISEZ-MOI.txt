@@ -1,0 +1,8 @@
+TJRIBAAI — 14 TP autonomes (un fichier HTML par TP)
+
+Chaque fichier contient le moteur 3D, les styles, le code de la simulation et ses ressources.
+Ouvrez un fichier .html directement dans un navigateur compatible WebGL. Aucune connexion Internet ni serveur EduLab n'est nécessaire.
+Les mesures et brouillons sont sauvegardés dans le stockage local du navigateur quand celui-ci l'autorise pour les fichiers locaux. Le bouton « Enregistrer la séance » indique si la sauvegarde est disponible.
+La note calculée est provisoire et locale. La correction par un professeur, l'assistant Claude et la synchronisation avec les comptes EduLab exigent un serveur et ne sont pas inclus.
+La VR/AR demande un navigateur et un casque compatibles WebXR. Certains navigateurs de casque refusent WebXR sur un fichier file:// même si le fichier est autonome. Dans ce cas, servir localement ce même fichier via localhost ou via HTTPS est nécessaire.
+Les simulations et modèles scientifiques proviennent des mêmes fichiers sources que l'application EduLab.

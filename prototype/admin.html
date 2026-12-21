@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Espace enseignant — Laboratoire Virtuel · ENSA Safi</title>
+<link rel="icon" href="assets/logo-ensa-safi.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/logo-ensa-safi.png" alt="ENSA Safi">
+    <div><div class="t1">Laboratoire Virtuel</div><div class="t2">ENSA Safi · Espace enseignant / administration</div></div>
+  </div>
+  <div class="spacer"></div>
+  <div class="user">
+    <div class="avatar gold" id="uAvatar"></div>
+    <div><div class="n" id="uName"></div><div class="r" id="uRole"></div></div>
+  </div>
+  <button class="btn btn-ghost btn-sm logout" id="logout">
+    <svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>Déconnexion
+  </button>
+</header>
+
+<div class="admin">
+  <nav class="sidenav">
+    <div class="lbl">Pilotage</div>
+    <button data-v="dash" class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Tableau de bord</button>
+    <button data-v="students"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c1-3.5 3.6-5.5 6.5-5.5s5.5 2 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c1.8.7 3 2.5 3.5 5.5"/></svg>Étudiants<span class="count" id="cStud"></span></button>
+    <button data-v="subs"><svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Comptes rendus<span class="count" id="cSubs"></span></button>
+    <div class="lbl">Contenus</div>
+    <button data-v="catalog"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/></svg>Catalogue des TP</button>
+    <button data-v="settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.6 1.6 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.6 1.6 0 0 0-1.8-.3 1.6 1.6 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.6 1.6 0 0 0-1-1.5 1.6 1.6 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.6 1.6 0 0 0 .3-1.8 1.6 1.6 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.6 1.6 0 0 0 1.5-1 1.6 1.6 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.6 1.6 0 0 0 1.8.3H9a1.6 1.6 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.6 1.6 0 0 0 1 1.5 1.6 1.6 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.6 1.6 0 0 0-.3 1.8V9a1.6 1.6 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.6 1.6 0 0 0-1.5 1z"/></svg>Paramètres</button>
+    <div class="foot">Année universitaire 2026-2027<br>Prototype v0.1</div>
+  </nav>
+  <main class="admin-main" id="main"></main>
+</div>
+
+<div class="overlay" id="overlay"><div class="modal" id="modal"></div></div>
+
+<script src="js/data.js"></script>
+<script src="js/store.js"></script>
+<script src="js/plot.js"></script>
+<script src="js/tps/pendule.js"></script>
+<script src="js/tps/dosage.js"></script>
+<script src="js/tps/rlc.js"></script>
+<script src="js/tps/snell.js"></script>
+<script src="js/report.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>
